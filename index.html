@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALLE & CO. | South American Meat Import Agency</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KR', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        apple: {
+                            white: '#FFFFFF',
+                            bg: '#F5F5F7',
+                            dark: '#1D1D1F',
+                            gray: '#86868B',
+                            border: '#D2D2D7',
+                            hover: '#000000'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom crisp defaults without heavy animations */
+        body {
+            background-color: #FFFFFF;
+            color: #1D1D1F;
+            font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Subtle monochrome treatment for imagery */
+        .editorial-img {
+            filter: grayscale(100%) contrast(1.05);
+        }
+        .nav-link {
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-transition {
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        /* Tabbed view visibility */
+        .page-view {
+            display: none;
+        }
+        .page-view.active {
+            display: block;
+        }
+        /* Subtle scrollbar for modals and tables */
+        .subtle-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .subtle-scroll::-webkit-scrollbar-thumb {
+            background-color: #D2D2D7;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-apple-white text-apple-dark flex flex-col min-h-screen selection:bg-apple-dark selection:text-white">
+
+    <!-- ==================== HEADER / STICKY NAVIGATION ==================== -->
+    <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-apple-border/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Left: Brand Logo -->
+                <button onclick="switchPage('home')" class="flex flex-col items-start text-left focus:outline-none group" aria-label="Go to Home">
+                    <span class="text-lg font-semibold tracking-tight text-apple-dark group-hover:text-black">VALLE &amp; CO.</span>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-apple-gray leading-none mt-0.5" data-i18n="brand.tagline">South America Import Agent</span>
+                </button>
+
+                <!-- Center: Desktop Navigation Tabs -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="Main Navigation">
+                    <button onclick="switchPage('products')" id="nav-desktop-products" class="nav-link text-sm font-medium text-apple-gray hover:text-black py-5 border-b-2 border-transparent" data-i18n="nav.products">
+                        Products and service
+                    </button>
+                    <button onclick="switchPage('company')" id="nav-desktop-company" class="nav-link text-sm font-medium text-apple-gray hover:text-black py-5 border-b-2 border-transparent" data-i18n="nav.company">
+                        Company
+                    </button>
+                    <button onclick="switchPage('careers')" id="nav-desktop-careers" class="nav-link text-sm font-medium text-apple-gray hover:text-black py-5 border-b-2 border-transparent" data-i18n="nav.careers">
+                        Careers
+                    </button>
+                </nav>
+
+                <!-- Right: Language Switcher & Mobile Menu Button -->
+                <div class="flex items-center space-x-3">
+                    <!-- Language Selector (Desktop & Mobile) -->
+                    <div class="relative" id="lang-menu-container">
+                        <button onclick="toggleLangDropdown()" class="flex items-center space-x-1.5 text-xs font-medium text-apple-dark border border-apple-border rounded-full px-3 py-1.5 hover:border-black hover:bg-apple-bg btn-transition focus:outline-none" aria-label="Select Language">
+                            <svg class="w-3.5 h-3.5 text-apple-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                            </svg>
+                            <span id="current-lang-label">KO</span>
+                            <svg class="w-3 h-3 text-apple-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <!-- Dropdown -->
+                        <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-36 bg-white border border-apple-border rounded-xl shadow-lg py-1.5 z-50">
+                            <button onclick="setLanguage('ko')" class="lang-option w-full text-left px-4 py-2 text-xs hover:bg-apple-bg flex items-center justify-between" data-lang="ko">
+                                <span>한국어</span><span class="text-apple-gray">KO</span>
+                            </button>
+                            <button onclick="setLanguage('en')" class="lang-option w-full text-left px-4 py-2 text-xs hover:bg-apple-bg flex items-center justify-between" data-lang="en">
+                                <span>English</span><span class="text-apple-gray">EN</span>
+                            </button>
+                            <button onclick="setLanguage('es')" class="lang-option w-full text-left px-4 py-2 text-xs hover:bg-apple-bg flex items-center justify-between" data-lang="es">
+                                <span>Español</span><span class="text-apple-gray">ES</span>
+                            </button>
+                            <button onclick="setLanguage('pt')" class="lang-option w-full text-left px-4 py-2 text-xs hover:bg-apple-bg flex items-center justify-between" data-lang="pt">
+                                <span>Português</span><span class="text-apple-gray">PT</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-apple-dark hover:bg-apple-bg focus:outline-none" aria-label="Toggle Menu">
+                        <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-apple-border/70">
+            <div class="px-4 py-3 space-y-1">
+                <button onclick="switchPage('home')" id="nav-mobile-home" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-apple-dark hover:bg-apple-bg" data-i18n="nav.home">Home</button>
+                <button onclick="switchPage('products')" id="nav-mobile-products" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-apple-gray hover:bg-apple-bg hover:text-black" data-i18n="nav.products">Products and service</button>
+                <button onclick="switchPage('company')" id="nav-mobile-company" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-apple-gray hover:bg-apple-bg hover:text-black" data-i18n="nav.company">Company</button>
+                <button onclick="switchPage('careers')" id="nav-mobile-careers" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-apple-gray hover:bg-apple-bg hover:text-black" data-i18n="nav.careers">Careers</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT (TABBED PAGES) ==================== -->
+    <main class="flex-grow">
+
+        <!-- -------------------- 1. HOME PAGE VIEW -------------------- -->
+        <section id="page-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="bg-apple-white pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-5xl mx-auto text-center">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-apple-gray mb-4" data-i18n="home.eyebrow">
+                        Premium South American Meat Brokerage
+                    </p>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-apple-dark leading-[1.15] mb-6" data-i18n="home.headline">
+                        남미 최상위 육가공 기업과<br class="hidden sm:inline"> 대한민국을 잇는 프리미엄 에이전트
+                    </h1>
+                    <p class="text-base sm:text-lg text-apple-gray max-w-2xl mx-auto leading-relaxed mb-10" data-i18n="home.subtitle">
+                        VALLE &amp; CO.는 브라질, 칠레, 아르헨티나의 엄선된 육가공업체와 독점 에이전트 계약을 체결하고, 국내 수입 파트너사에 최상급 소고기·돼지고기·닭고기를 직접 연결합니다.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="switchPage('products')" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-apple-dark text-white text-sm font-medium hover:bg-black btn-transition" data-i18n="home.cta_primary">
+                            Products and service 보기
+                        </button>
+                        <button onclick="switchPage('company')" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-apple-border text-apple-dark text-sm font-medium hover:border-black hover:bg-apple-bg btn-transition" data-i18n="home.cta_secondary">
+                            회사 소개
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Editorial Visual Frame -->
+                <div class="max-w-6xl mx-auto mt-14 sm:mt-20">
+                    <div class="relative rounded-2xl overflow-hidden bg-apple-bg border border-apple-border/60 aspect-[16/9] sm:aspect-[21/9]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80" 
+                            alt="Premium South American Meat Import" 
+                            onerror="this.src='https://placehold.co/1600x700/1D1D1F/FFFFFF?text=VALLE+%26+CO.+%7C+SOUTH+AMERICA'"
+                            class="w-full h-full object-cover editorial-img"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent flex items-end p-6 sm:p-10">
+                            <div class="text-white">
+                                <p class="text-xs uppercase tracking-[0.2em] text-white/80 mb-1" data-i18n="home.hero_caption_top">Direct Origin Partnership</p>
+                                <p class="text-sm sm:text-base font-medium" data-i18n="home.hero_caption">Brazil · Chile · Argentina to South Korea</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.1 Trust Metrics Bar (Directly below Hero Image: 4 Cols Desktop / 2x2 Tablet & Mobile) -->
+            <div class="bg-apple-white pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                        <!-- Metric 1 -->
+                        <div class="rounded-2xl border border-apple-border/70 bg-apple-bg/40 p-6 sm:p-7 flex flex-col justify-between">
+                            <p class="text-xs font-medium text-apple-gray mb-3" data-i18n="home.m1_label">누적 중개 물량</p>
+                            <div>
+                                <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark" data-i18n="home.m1_value">25,000+ MT</p>
+                                <p class="text-[11px] sm:text-xs text-apple-gray mt-2 leading-snug" data-i18n="home.m1_sub">2020년 이후 누적 FCL 기준</p>
+                            </div>
+                        </div>
+                        <!-- Metric 2 -->
+                        <div class="rounded-2xl border border-apple-border/70 bg-apple-bg/40 p-6 sm:p-7 flex flex-col justify-between">
+                            <p class="text-xs font-medium text-apple-gray mb-3" data-i18n="home.m2_label">공식 계약 파트너</p>
+                            <div>
+                                <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark" data-i18n="home.m2_value">18개사</p>
+                                <p class="text-[11px] sm:text-xs text-apple-gray mt-2 leading-snug" data-i18n="home.m2_sub">현지 메이저 육가공 패커</p>
+                            </div>
+                        </div>
+                        <!-- Metric 3 -->
+                        <div class="rounded-2xl border border-apple-border/70 bg-apple-bg/40 p-6 sm:p-7 flex flex-col justify-between">
+                            <p class="text-xs font-medium text-apple-gray mb-3" data-i18n="home.m3_label">한국 수출 허용 작업장</p>
+                            <div>
+                                <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark" data-i18n="home.m3_value">24곳</p>
+                                <p class="text-[11px] sm:text-xs text-apple-gray mt-2 leading-snug" data-i18n="home.m3_sub">식약처 등록 인증 완료</p>
+                            </div>
+                        </div>
+                        <!-- Metric 4 -->
+                        <div class="rounded-2xl border border-apple-border/70 bg-apple-bg/40 p-6 sm:p-7 flex flex-col justify-between">
+                            <p class="text-xs font-medium text-apple-gray mb-3" data-i18n="home.m4_label">주요 취급 국가</p>
+                            <div>
+                                <p class="text-lg sm:text-xl font-semibold tracking-tight text-apple-dark leading-snug" data-i18n="home.m4_value">브라질 · 칠레 · 아르헨티나</p>
+                                <p class="text-[11px] sm:text-xs text-apple-gray mt-2 leading-snug" data-i18n="home.m4_sub">남미 현지 연락사무소 운영</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Highlights Bar (3 Columns Desktop / 1 Column Mobile) -->
+            <div class="bg-apple-bg border-y border-apple-border/60 py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                        <!-- Highlight 1 -->
+                        <div class="bg-white rounded-2xl p-8 border border-apple-border/50">
+                            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-apple-gray mb-3">01</p>
+                            <h3 class="text-xl font-semibold text-apple-dark mb-3" data-i18n="home.hl1_title">남미 핵심 산지 네트워크</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="home.hl1_desc">
+                                브라질, 칠레, 아르헨티나의 수출 인증을 보유한 최상위 육가공업체와 직접 독점·전략적 에이전트 계약을 맺고 있습니다.
+                            </p>
+                        </div>
+                        <!-- Highlight 2 -->
+                        <div class="bg-white rounded-2xl p-8 border border-apple-border/50">
+                            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-apple-gray mb-3">02</p>
+                            <h3 class="text-xl font-semibold text-apple-dark mb-3" data-i18n="home.hl2_title">3대 핵심 축산물 포트폴리오</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="home.hl2_desc">
+                                엄격한 품질 기준을 통과한 프리미엄 소고기, 돼지고기, 닭고기 원육 및 가공 부위를 국내 수입 수요에 맞춰 공급 연결합니다.
+                            </p>
+                        </div>
+                        <!-- Highlight 3 -->
+                        <div class="bg-white rounded-2xl p-8 border border-apple-border/50">
+                            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-apple-gray mb-3">03</p>
+                            <h3 class="text-xl font-semibold text-apple-dark mb-3" data-i18n="home.hl3_title">투명한 B2B 에이전트 모델</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="home.hl3_desc">
+                                중간 유통 마진 없이 현지 공급사와 국내 수입사를 직접 매칭하며, 명확한 에이전트 수수료 체계를 기반으로 신뢰도 높은 거래를 지원합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------- 2. PRODUCTS AND SERVICE PAGE VIEW -------------------- -->
+        <section id="page-products" class="page-view">
+            <!-- Header Band -->
+            <div class="bg-apple-white pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-apple-border/60">
+                <div class="max-w-5xl mx-auto text-center">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-apple-gray mb-3" data-i18n="products.eyebrow">Products and Service</p>
+                    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-apple-dark mb-5" data-i18n="products.title">
+                        엄선된 남미 원육과 전문 에이전시 서비스
+                    </h1>
+                    <p class="text-base text-apple-gray max-w-2xl mx-auto leading-relaxed" data-i18n="products.subtitle">
+                        최고 등급의 남미산 축산물 소싱부터 국내 수입사 매칭, 계약 및 물류 조율까지 원스톱 B2B 중개 솔루션을 제공합니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1.3 Meat Categories with Detailed Spec Sheet Modal Triggers -->
+            <div class="bg-apple-bg py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-6xl mx-auto">
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-semibold tracking-tight text-apple-dark" data-i18n="products.categories_heading">핵심 취급 품목</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Beef -->
+                        <div class="bg-white rounded-2xl overflow-hidden border border-apple-border/60 flex flex-col">
+                            <div class="aspect-[4/3] bg-apple-bg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1603048297172-c92544798d5e?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Premium Beef"
+                                    onerror="this.src='https://placehold.co/800x600/2C2C2E/FFFFFF?text=BEEF'"
+                                    class="w-full h-full object-cover editorial-img"
+                                >
+                            </div>
+                            <div class="p-7 flex-grow flex flex-col">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="text-xl font-semibold text-apple-dark" data-i18n="products.beef_title">소고기 (Beef)</h3>
+                                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-apple-bg text-apple-dark border border-apple-border/60">Premium</span>
+                                </div>
+                                <p class="text-xs font-medium text-apple-gray mb-4" data-i18n="products.beef_origin">주요 산지: 아르헨티나, 브라질</p>
+                                <p class="text-sm text-apple-gray leading-relaxed flex-grow mb-6" data-i18n="products.beef_desc">
+                                    광활한 팜파스 목초지에서 자란 목초 사육 및 곡물 비육 소고기. 호텔·파인다이닝 및 프리미엄 유통 채널에 적합한 부위를 직수입 연결합니다.
+                                </p>
+                                <button onclick="openSpecModal('beef')" class="w-full py-2.5 rounded-full border border-apple-border text-xs font-medium text-apple-dark hover:bg-apple-dark hover:text-white hover:border-apple-dark btn-transition" data-i18n="products.view_spec">
+                                    상세 스펙 시트 보기 →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pork -->
+                        <div class="bg-white rounded-2xl overflow-hidden border border-apple-border/60 flex flex-col">
+                            <div class="aspect-[4/3] bg-apple-bg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Premium Pork"
+                                    onerror="this.src='https://placehold.co/800x600/2C2C2E/FFFFFF?text=PORK'"
+                                    class="w-full h-full object-cover editorial-img"
+                                >
+                            </div>
+                            <div class="p-7 flex-grow flex flex-col">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="text-xl font-semibold text-apple-dark" data-i18n="products.pork_title">돼지고기 (Pork)</h3>
+                                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-apple-bg text-apple-dark border border-apple-border/60">Traceable</span>
+                                </div>
+                                <p class="text-xs font-medium text-apple-gray mb-4" data-i18n="products.pork_origin">주요 산지: 칠레, 브라질</p>
+                                <p class="text-sm text-apple-gray leading-relaxed flex-grow mb-6" data-i18n="products.pork_desc">
+                                    세계적 수준의 위생 기준과 방역 시스템을 갖춘 칠레·브라질산 돼지고기. 삼겹, 목심, 전지 등 국내 선호 부위를 안정적인 물량으로 중개합니다.
+                                </p>
+                                <button onclick="openSpecModal('pork')" class="w-full py-2.5 rounded-full border border-apple-border text-xs font-medium text-apple-dark hover:bg-apple-dark hover:text-white hover:border-apple-dark btn-transition" data-i18n="products.view_spec">
+                                    상세 스펙 시트 보기 →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chicken -->
+                        <div class="bg-white rounded-2xl overflow-hidden border border-apple-border/60 flex flex-col">
+                            <div class="aspect-[4/3] bg-apple-bg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Premium Chicken"
+                                    onerror="this.src='https://placehold.co/800x600/2C2C2E/FFFFFF?text=CHICKEN'"
+                                    class="w-full h-full object-cover editorial-img"
+                                >
+                            </div>
+                            <div class="p-7 flex-grow flex flex-col">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="text-xl font-semibold text-apple-dark" data-i18n="products.chicken_title">닭고기 (Chicken)</h3>
+                                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-apple-bg text-apple-dark border border-apple-border/60">Certified</span>
+                                </div>
+                                <p class="text-xs font-medium text-apple-gray mb-4" data-i18n="products.chicken_origin">주요 산지: 브라질</p>
+                                <p class="text-sm text-apple-gray leading-relaxed flex-grow mb-6" data-i18n="products.chicken_desc">
+                                    글로벌 가금류 수출 1위 브라질의 최첨단 가공 시설에서 생산된 정육, 가슴살, 윙 등 식자재 및 식품 제조용 프리미엄 계육을 연결합니다.
+                                </p>
+                                <button onclick="openSpecModal('chicken')" class="w-full py-2.5 rounded-full border border-apple-border text-xs font-medium text-apple-dark hover:bg-apple-dark hover:text-white hover:border-apple-dark btn-transition" data-i18n="products.view_spec">
+                                    상세 스펙 시트 보기 →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agency Services Process -->
+            <div class="bg-apple-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-apple-border/60">
+                <div class="max-w-6xl mx-auto">
+                    <div class="mb-12 text-center sm:text-left">
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark mb-3" data-i18n="products.service_heading">B2B 에이전트 프로세스</h2>
+                        <p class="text-sm sm:text-base text-apple-gray" data-i18n="products.service_subheading">현지 공급사와 국내 수입사 간의 모든 거래 단계를 정밀하게 조율합니다.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="p-6 rounded-2xl border border-apple-border/70 bg-apple-bg/50">
+                            <span class="text-xs font-semibold text-apple-gray tracking-widest">STEP 01</span>
+                            <h3 class="text-lg font-semibold text-apple-dark mt-2 mb-3" data-i18n="products.s1_title">독점 계약 매칭</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="products.s1_desc">브라질·칠레·아르헨티나 검증된 육가공업체와 국내 수입 희망 기업의 수요를 정확히 매칭합니다.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-apple-border/70 bg-apple-bg/50">
+                            <span class="text-xs font-semibold text-apple-gray tracking-widest">STEP 02</span>
+                            <h3 class="text-lg font-semibold text-apple-dark mt-2 mb-3" data-i18n="products.s2_title">품질 및 인증 검증</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="products.s2_desc">수출 작업장 승인 여부, 위생 증명서, 이력 추적 시스템 및 제품 스펙을 사전에 철저히 검토합니다.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-apple-border/70 bg-apple-bg/50">
+                            <span class="text-xs font-semibold text-apple-gray tracking-widest">STEP 03</span>
+                            <h3 class="text-lg font-semibold text-apple-dark mt-2 mb-3" data-i18n="products.s3_title">수입 물류 조율</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="products.s3_desc">선적 일정, 냉장·냉동 컨테이너 운송, 통관 서류 조율 등 전 과정을 원활하게 지원합니다.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-apple-border/70 bg-apple-bg/50">
+                            <span class="text-xs font-semibold text-apple-gray tracking-widest">STEP 04</span>
+                            <h3 class="text-lg font-semibold text-apple-dark mt-2 mb-3" data-i18n="products.s4_title">투명한 수수료 체계</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="products.s4_desc">사전 합의된 에이전트 수수료 기반으로 거래의 투명성과 장기적인 파트너십 신뢰를 보장합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.4 Official Partners & Plant Certifications (Country Filter) -->
+            <div class="bg-apple-bg py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-apple-border/60">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-apple-gray mb-2" data-i18n="partners.eyebrow">Global Partners</p>
+                            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark mb-2" data-i18n="partners.title">공식 파트너사 및 작업장 인증</h2>
+                            <p class="text-sm sm:text-base text-apple-gray" data-i18n="partners.subtitle">식약처 한국 수출 허용 작업장 등록이 완료된 남미 검증 파트너사입니다.</p>
+                        </div>
+
+                        <!-- Filter Tabs -->
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-country="all" onclick="filterPartners('all')" class="partner-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-apple-dark text-white border border-apple-dark btn-transition" data-i18n="partners.filter_all">전체</button>
+                            <button type="button" data-country="brazil" onclick="filterPartners('brazil')" class="partner-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white text-apple-gray border border-apple-border hover:text-black hover:border-black btn-transition" data-i18n="partners.filter_brazil">브라질 (SIF)</button>
+                            <button type="button" data-country="chile" onclick="filterPartners('chile')" class="partner-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white text-apple-gray border border-apple-border hover:text-black hover:border-black btn-transition" data-i18n="partners.filter_chile">칠레 (SAG)</button>
+                            <button type="button" data-country="argentina" onclick="filterPartners('argentina')" class="partner-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white text-apple-gray border border-apple-border hover:text-black hover:border-black btn-transition" data-i18n="partners.filter_argentina">아르헨티나 (SENASA)</button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Partner Cards Grid -->
+                    <div id="partners-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+
+            <!-- 1.5 Simple Import Quote Request Form (RFQ) -->
+            <div id="rfq-section" class="bg-apple-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center mb-10">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-apple-gray mb-2" data-i18n="rfq.eyebrow">Request for Quote</p>
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark mb-3" data-i18n="rfq.title">간편 수입 견적 요청 (RFQ)</h2>
+                        <p class="text-sm sm:text-base text-apple-gray" data-i18n="rfq.subtitle">
+                            원하시는 품목과 예상 물량을 남겨주시면 영업일 기준 24시간 이내에 최신 오퍼(Offer)를 회신해 드립니다.
+                        </p>
+                    </div>
+
+                    <div class="bg-apple-bg/50 rounded-2xl border border-apple-border/70 p-6 sm:p-10">
+                        <form id="rfq-form" novalidate class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="rfq-company" class="block text-xs font-semibold text-apple-dark mb-1.5" data-i18n="rfq.label_company">회사명 *</label>
+                                    <input type="text" id="rfq-company" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-apple-border text-sm text-apple-dark focus:outline-none focus:border-apple-dark btn-transition" data-i18n-ph="rfq.ph_company" placeholder="예: (주)한국푸드유통">
+                                </div>
+                                <div>
+                                    <label for="rfq-manager" class="block text-xs font-semibold text-apple-dark mb-1.5" data-i18n="rfq.label_manager">담당자 성명 *</label>
+                                    <input type="text" id="rfq-manager" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-apple-border text-sm text-apple-dark focus:outline-none focus:border-apple-dark btn-transition" data-i18n-ph="rfq.ph_manager" placeholder="예: 홍길동">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="rfq-contact" class="block text-xs font-semibold text-apple-dark mb-1.5" data-i18n="rfq.label_contact">연락처 (전화 또는 이메일) *</label>
+                                    <input type="text" id="rfq-contact" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-apple-border text-sm text-apple-dark focus:outline-none focus:border-apple-dark btn-transition" data-i18n-ph="rfq.ph_contact" placeholder="예: 010-1234-5678 / buyer@company.com">
+                                </div>
+                                <div>
+                                    <label for="rfq-product" class="block text-xs font-semibold text-apple-dark mb-1.5" data-i18n="rfq.label_product">희망 품목 *</label>
+                                    <select id="rfq-product" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-apple-border text-sm text-apple-dark focus:outline-none focus:border-apple-dark btn-transition">
+                                        <option value="" data-i18n="rfq.opt_none">품목을 선택해 주세요</option>
+                                        <option value="beef" data-i18n="rfq.opt_beef">소고기 (Beef)</option>
+                                        <option value="pork" data-i18n="rfq.opt_pork">돼지고기 (Pork)</option>
+                                        <option value="chicken" data-i18n="rfq.opt_chicken">닭고기 (Chicken)</option>
+                                        <option value="mixed" data-i18n="rfq.opt_mixed">복합 품목 (Mixed)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="rfq-message" class="block text-xs font-semibold text-apple-dark mb-1.5" data-i18n="rfq.label_message">문의 내용 *</label>
+                                <textarea id="rfq-message" rows="4" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-apple-border text-sm text-apple-dark focus:outline-none focus:border-apple-dark btn-transition resize-none" data-i18n-ph="rfq.ph_message" placeholder="희망 부위, 예상 물량(FCL), 희망 선적 시기, 인도 조건(FOB/CFR/CIF) 등을 입력해 주세요."></textarea>
+                            </div>
+
+                            <div id="rfq-error" class="hidden text-xs font-medium text-apple-dark bg-white border border-apple-dark px-4 py-3 rounded-xl"></div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-full bg-apple-dark hover:bg-black text-white text-sm font-medium btn-transition" data-i18n="rfq.submit">
+                                무료 견적 및 오퍼 요청하기
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------- 3. COMPANY PAGE VIEW -------------------- -->
+        <section id="page-company" class="page-view">
+            <!-- Header Band -->
+            <div class="bg-apple-white pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-apple-border/60">
+                <div class="max-w-5xl mx-auto text-center">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-apple-gray mb-3" data-i18n="company.eyebrow">Company</p>
+                    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-apple-dark mb-5" data-i18n="company.title">
+                        신뢰로 연결하는 글로벌 육류 수입의 기준
+                    </h1>
+                    <p class="text-base text-apple-gray max-w-2xl mx-auto leading-relaxed" data-i18n="company.subtitle">
+                        VALLE &amp; CO.는 단순한 중개를 넘어, 남미의 우수한 육가공 생산자와 대한민국의 프리미엄 시장을 잇는 전략적 파트너입니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Philosophy & Profile -->
+            <div class="bg-apple-bg py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark mb-5" data-i18n="company.phil_title">브랜드 철학</h2>
+                        <p class="text-sm sm:text-base text-apple-gray leading-relaxed mb-4" data-i18n="company.phil_p1">
+                            우리는 최상의 품질은 산지와의 깊은 신뢰에서 시작된다고 믿습니다. 브라질, 칠레, 아르헨티나 현지의 엄선된 파트너사와 직접 소통하며, 한국의 엄격한 식품 안전 기준에 부합하는 제품만을 선별합니다.
+                        </p>
+                        <p class="text-sm sm:text-base text-apple-gray leading-relaxed" data-i18n="company.phil_p2">
+                            복잡한 수입 절차와 언어·문화적 장벽을 해소하고, 투명한 에이전트 수수료 정책을 통해 수입사와 수출사 모두가 장기적으로 성장할 수 있는 건강한 무역 생태계를 만들어 갑니다.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-apple-border/60 aspect-[16/11] bg-white">
+                        <img 
+                            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Corporate Architecture"
+                            onerror="this.src='https://placehold.co/1000x680/1D1D1F/FFFFFF?text=VALLE+%26+CO.'"
+                            class="w-full h-full object-cover editorial-img"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Origin Network -->
+            <div class="bg-apple-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-apple-border/60">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-2xl font-semibold tracking-tight text-apple-dark mb-10" data-i18n="company.network_title">남미 전략 산지 네트워크</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="border-t-2 border-apple-dark pt-5">
+                            <h3 class="text-lg font-semibold text-apple-dark mb-2" data-i18n="company.brazil_title">브라질 (Brazil)</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.brazil_desc">세계 최대 수준의 닭고기·소고기·돼지고기 생산 거점. 대규모 자동화 설비를 갖춘 최상위 가공업체와 직결됩니다.</p>
+                        </div>
+                        <div class="border-t-2 border-apple-dark pt-5">
+                            <h3 class="text-lg font-semibold text-apple-dark mb-2" data-i18n="company.chile_title">칠레 (Chile)</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.chile_desc">청정 자연환경과 까다로운 위생·방역 시스템을 자랑하는 프리미엄 돼지고기 및 축산물 수출 파트너국입니다.</p>
+                        </div>
+                        <div class="border-t-2 border-apple-dark pt-5">
+                            <h3 class="text-lg font-semibold text-apple-dark mb-2" data-i18n="company.argentina_title">아르헨티나 (Argentina)</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.argentina_desc">전통적인 목초 사육으로 세계적인 명성을 가진 프리미엄 소고기 원육 공급망을 보유하고 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 Direct Trade Flow & Core Values -->
+            <div class="bg-apple-bg py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-apple-border/60">
+                <div class="max-w-6xl mx-auto">
+                    <div class="mb-12">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-apple-gray mb-2" data-i18n="company.flow_eyebrow">Direct Trade Flow</p>
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark mb-3" data-i18n="company.flow_title">중간 유통 거품을 뺀 직거래 에이전트 구조</h2>
+                        <p class="text-sm sm:text-base text-apple-gray max-w-2xl leading-relaxed" data-i18n="company.flow_subtitle">
+                            현지 육가공업체와 국내 수입업체를 직접 연결하여 원가의 투명성과 안정적인 공급망을 동시에 확보합니다.
+                        </p>
+                    </div>
+
+                    <!-- 3-Step Horizontal Flow (Vertical on Mobile) -->
+                    <div class="bg-white rounded-2xl border border-apple-border/70 p-6 sm:p-10 mb-8">
+                        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                            <!-- Step 1: South America Packer -->
+                            <div class="w-full lg:w-[30%] bg-apple-bg/60 rounded-2xl p-6 text-center border border-apple-border/60">
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-apple-gray mb-2">ORIGIN</p>
+                                <h3 class="text-base sm:text-lg font-semibold text-apple-dark mb-2" data-i18n="company.flow_s1_title">남미 육가공업체 (Packer)</h3>
+                                <p class="text-xs sm:text-sm text-apple-gray leading-relaxed" data-i18n="company.flow_s1_desc">
+                                    브라질(SIF) · 칠레(SAG) · 아르헨티나(SENASA)<br>정식 등록 수출 작업장
+                                </p>
+                            </div>
+
+                            <!-- Connector 1 -->
+                            <div class="flex lg:flex-col items-center justify-center gap-1.5 text-apple-dark shrink-0">
+                                <span class="text-sm font-medium hidden lg:inline">↔</span>
+                                <span class="text-sm font-medium lg:hidden">↕</span>
+                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-apple-bg border border-apple-border/70 text-apple-dark whitespace-nowrap" data-i18n="company.flow_c1">직접 오퍼 (Direct Offer)</span>
+                            </div>
+
+                            <!-- Step 2: VALLE & CO. (Highlighted Dark Charcoal) -->
+                            <div class="w-full lg:w-[34%] bg-apple-dark text-white rounded-2xl p-6 sm:p-7 text-center border border-apple-dark">
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60 mb-2">VALLE &amp; CO.</p>
+                                <h3 class="text-base sm:text-lg font-semibold text-white mb-2" data-i18n="company.flow_s2_title">당사 (공식 에이전트)</h3>
+                                <p class="text-xs sm:text-sm text-white/80 leading-relaxed" data-i18n="company.flow_s2_desc">
+                                    원가 투명 공개 · 합리적 커미션<br>선적 · 검역 · 통관 서류 원스톱 지원
+                                </p>
+                            </div>
+
+                            <!-- Connector 2 -->
+                            <div class="flex lg:flex-col items-center justify-center gap-1.5 text-apple-dark shrink-0">
+                                <span class="text-sm font-medium hidden lg:inline">↔</span>
+                                <span class="text-sm font-medium lg:hidden">↕</span>
+                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-apple-bg border border-apple-border/70 text-apple-dark whitespace-nowrap" data-i18n="company.flow_c2">직수입 계약 (Direct Contract)</span>
+                            </div>
+
+                            <!-- Step 3: Korea Buyer -->
+                            <div class="w-full lg:w-[30%] bg-apple-bg/60 rounded-2xl p-6 text-center border border-apple-border/60">
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-apple-gray mb-2">DESTINATION</p>
+                                <h3 class="text-base sm:text-lg font-semibold text-apple-dark mb-2" data-i18n="company.flow_s3_title">국내 수입업체 (Buyer)</h3>
+                                <p class="text-xs sm:text-sm text-apple-gray leading-relaxed" data-i18n="company.flow_s3_desc">
+                                    육가공 · 유통 · 프랜차이즈 · 도매<br>L/C · T/T 직접 결제 안전 거래
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Core Value Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-7 border border-apple-border/60">
+                            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-apple-gray mb-3">01</p>
+                            <h3 class="text-lg font-semibold text-apple-dark mb-2" data-i18n="company.val1_title">정식 에이전트 계약</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.val1_desc">
+                                남미 현지 대형 육가공업체와 직접 계약을 맺어 안정적인 물량 확보와 우선 배정 혜택을 제공합니다.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-7 border border-apple-border/60">
+                            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-apple-gray mb-3">02</p>
+                            <h3 class="text-lg font-semibold text-apple-dark mb-2" data-i18n="company.val2_title">투명한 커미션 구조</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.val2_desc">
+                                수출자 원본 인보이스(원가)를 투명하게 공개하고, 사전에 합의된 합리적인 에이전트 수수료만 정산합니다.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-7 border border-apple-border/60">
+                            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-apple-gray mb-3">03</p>
+                            <h3 class="text-lg font-semibold text-apple-dark mb-2" data-i18n="company.val3_title">원스톱 무역 지원</h3>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.val3_desc">
+                                오퍼 조율 및 계약 체결부터 해상 선적 스케줄링, 축산물 위생증명서·검역 서류 검토까지 밀착 대응합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.6 History Timeline (2020 ~ 2026) -->
+            <div class="bg-apple-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-apple-border/60">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-12">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-apple-gray mb-2" data-i18n="company.hist_eyebrow">History</p>
+                            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-apple-dark" data-i18n="company.hist_title">주요 연혁</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-apple-gray" data-i18n="company.hist_sub">2020 – 2026 지속 성장하는 남미 축산물 무역 전문 기업</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="border-t-2 border-apple-border pt-5">
+                            <p class="text-2xl font-semibold tracking-tight text-apple-dark mb-2">2020</p>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.h2020">법인 설립 (부산 본사). 브라질 닭고기(SIF) 정식 에이전트 계약 체결.</p>
+                        </div>
+                        <div class="border-t-2 border-apple-border pt-5">
+                            <p class="text-2xl font-semibold tracking-tight text-apple-dark mb-2">2022</p>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.h2022">칠레 돼지고기 및 아르헨티나 소고기 파트너사 확대. 누적 중개 물량 10,000톤 돌파.</p>
+                        </div>
+                        <div class="border-t-2 border-apple-border pt-5">
+                            <p class="text-2xl font-semibold tracking-tight text-apple-dark mb-2">2024</p>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.h2024">상파울루 현지 연락사무소 개설. 서울 지사 오픈 및 주요 프랜차이즈 직거래 공급 개시.</p>
+                        </div>
+                        <div class="border-t-2 border-apple-dark pt-5">
+                            <p class="text-2xl font-semibold tracking-tight text-apple-dark mb-2">2026</p>
+                            <p class="text-sm text-apple-gray leading-relaxed" data-i18n="company.h2026">공식 파트너 18개사 · 수출 허용 작업장 24곳 확보. 누적 중개 물량 25,000톤 달성.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="bg-apple-bg py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-apple-border/60 p-8 sm:p-12">
+                    <h2 class="text-2xl font-semibold tracking-tight text-apple-dark mb-6" data-i18n="company.contact_title">비즈니스 및 수입 제휴 문의</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-apple-gray mb-1.5" data-i18n="company.contact_office_label">대한민국 본사</p>
+                            <p class="text-apple-dark font-medium" data-i18n="company.contact_office_val">서울특별시 강남구 테헤란로 (시제작 주소)</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-apple-gray mb-1.5" data-i18n="company.contact_email_label">이메일 문의</p>
+                            <p class="text-apple-dark font-medium">partnership@valleandco.example</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-apple-gray mb-1.5" data-i18n="company.contact_phone_label">대표 번호</p>
+                            <p class="text-apple-dark font-medium">+82-2-0000-0000</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-apple-gray mb-1.5" data-i18n="company.contact_hours_label">업무 시간</p>
+                            <p class="text-apple-dark font-medium" data-i18n="company.contact_hours_val">평일 09:00 – 18:00 (KST)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------- 4. CAREERS PAGE VIEW -------------------- -->
+        <section id="page-careers" class="page-view">
+            <!-- Header Band -->
+            <div class="bg-apple-white pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-apple-border/60">
+                <div class="max-w-5xl mx-auto text-center">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-apple-gray mb-3" data-i18n="careers.eyebrow">Careers</p>
+                    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-apple-dark mb-5" data-i18n="careers.title">
+                        글로벌 육류 무역의 미래를 함께 만들 인재를 찾습니다
+                    </h1>
+                    <p class="text-base text-apple-gray max-w-2xl mx-auto leading-relaxed" data-i18n="careers.subtitle">
+                        국제 무역, 축산·식품 산업, 또는 스페인어·포르투갈어·영어 커뮤니케이션 역량을 갖춘 전문가들의 지원을 기다립니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Open Positions List -->
+            <div class="bg-apple-bg py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-xl font-semibold tracking-tight text-apple-dark mb-6" data-i18n="careers.open_positions">채용 중인 포지션</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Job 1 -->
+                        <div class="bg-white rounded-2xl border border-apple-border/60 overflow-hidden">
+                            <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-apple-dark" data-i18n="careers.j1_title">Global Trade Agent Manager</h3>
+                                    <p class="text-xs text-apple-gray mt-1" data-i18n="careers.j1_meta">Seoul, KR · Full-time · Trade &amp; Sales</p>
+                                </div>
+                                <button onclick="toggleJobDetail('job-1')" class="self-start sm:self-center px-5 py-2 rounded-full border border-apple-border text-xs font-medium text-apple-dark hover:bg-apple-dark hover:text-white hover:border-apple-dark btn-transition" data-i18n="careers.view_details">
+                                    상세 보기
+                                </button>
+                            </div>
+                            <div id="job-1" class="hidden px-6 sm:px-7 pb-6 pt-2 border-t border-apple-border/40 text-sm text-apple-gray leading-relaxed bg-apple-bg/30">
+                                <p class="mb-3" data-i18n="careers.j1_desc">국내 주요 육류 수입사 및 유통 기업을 대상으로 남미산 원육 에이전트 계약을 발굴하고 총괄합니다. 무역 계약 실무 경험 및 영어/스페인어/포르투갈어 중 1개 이상 능통자를 우대합니다.</p>
+                                <button onclick="openApplyModal('Global Trade Agent Manager')" class="text-xs font-semibold text-apple-dark underline underline-offset-4 hover:text-black" data-i18n="careers.apply_now">이 포지션에 지원하기 →</button>
+                            </div>
+                        </div>
+
+                        <!-- Job 2 -->
+                        <div class="bg-white rounded-2xl border border-apple-border/60 overflow-hidden">
+                            <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-apple-dark" data-i18n="careers.j2_title">South America Partner Coordinator</h3>
+                                    <p class="text-xs text-apple-gray mt-1" data-i18n="careers.j2_meta">Seoul / Remote · Full-time · Partner Relations</p>
+                                </div>
+                                <button onclick="toggleJobDetail('job-2')" class="self-start sm:self-center px-5 py-2 rounded-full border border-apple-border text-xs font-medium text-apple-dark hover:bg-apple-dark hover:text-white hover:border-apple-dark btn-transition" data-i18n="careers.view_details">
+                                    상세 보기
+                                </button>
+                            </div>
+                            <div id="job-2" class="hidden px-6 sm:px-7 pb-6 pt-2 border-t border-apple-border/40 text-sm text-apple-gray leading-relaxed bg-apple-bg/30">
+                                <p class="mb-3" data-i18n="careers.j2_desc">브라질, 칠레, 아르헨티나 현지 육가공업체와의 일상 커뮤니케이션, 가격·물량 협의, 계약서 검토 및 출장 통역을 담당합니다. 스페인어 또는 포르투갈어 비즈니스 회화 필수.</p>
+                                <button onclick="openApplyModal('South America Partner Coordinator')" class="text-xs font-semibold text-apple-dark underline underline-offset-4 hover:text-black" data-i18n="careers.apply_now">이 포지션에 지원하기 →</button>
+                            </div>
+                        </div>
+
+                        <!-- Job 3 -->
+                        <div class="bg-white rounded-2xl border border-apple-border/60 overflow-hidden">
+                            <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-apple-dark" data-i18n="careers.j3_title">Import Operations Specialist</h3>
+                                    <p class="text-xs text-apple-gray mt-1" data-i18n="careers.j3_meta">Seoul, KR · Full-time · Logistics &amp; Operations</p>
+                                </div>
+                                <button onclick="toggleJobDetail('job-3')" class="self-start sm:self-center px-5 py-2 rounded-full border border-apple-border text-xs font-medium text-apple-dark hover:bg-apple-dark hover:text-white hover:border-apple-dark btn-transition" data-i18n="careers.view_details">
+                                    상세 보기
+                                </button>
+                            </div>
+                            <div id="job-3" class="hidden px-6 sm:px-7 pb-6 pt-2 border-t border-apple-border/40 text-sm text-apple-gray leading-relaxed bg-apple-bg/30">
+                                <p class="mb-3" data-i18n="careers.j3_desc">수입 축산물의 선적 스케줄 관리, 검역 및 통관 서류(B/L, 위생증명서 등) 검토, 에이전트 수수료 정산 실무를 수행합니다. 축산물 수입 오퍼레이션 경력자를 우대합니다.</p>
+                                <button onclick="openApplyModal('Import Operations Specialist')" class="text-xs font-semibold text-apple-dark underline underline-offset-4 hover:text-black" data-i18n="careers.apply_now">이 포지션에 지원하기 →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-apple-white border-t border-apple-border/70 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="text-sm font-semibold tracking-tight text-apple-dark">VALLE &amp; CO.</p>
+                <p class="text-xs text-apple-gray mt-1" data-i18n="footer.copyright">© 2026 VALLE &amp; CO. All rights reserved. South American Meat Import Agency.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-apple-gray">
+                <button onclick="switchPage('home')" class="hover:text-black transition-colors" data-i18n="nav.home">Home</button>
+                <button onclick="switchPage('products')" class="hover:text-black transition-colors" data-i18n="nav.products">Products and service</button>
+                <button onclick="switchPage('company')" class="hover:text-black transition-colors" data-i18n="nav.company">Company</button>
+                <button onclick="switchPage('careers')" class="hover:text-black transition-colors" data-i18n="nav.careers">Careers</button>
+                <span class="px-2.5 py-0.5 rounded-full bg-apple-bg border border-apple-border/60 text-apple-dark font-medium" id="footer-lang-indicator">KO</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 1.3 DETAILED SPEC SHEET MODAL ==================== -->
+    <div id="spec-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-apple-border max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-xl">
+            <div class="px-6 py-4 border-b border-apple-border/80 flex items-center justify-between bg-apple-bg/50">
+                <div>
+                    <p id="spec-badge" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-apple-gray">SPEC SHEET</p>
+                    <h3 id="spec-title" class="text-lg font-semibold text-apple-dark mt-0.5">상세 스펙 시트</h3>
+                </div>
+                <button type="button" onclick="closeSpecModal()" aria-label="Close" class="p-1.5 rounded-full text-apple-gray hover:text-black hover:bg-apple-bg btn-transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto subtle-scroll space-y-5">
+                <p id="spec-desc" class="text-xs sm:text-sm text-apple-gray"></p>
+                <div class="overflow-x-auto border border-apple-border/80 rounded-xl">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-apple-bg text-apple-dark font-semibold text-xs border-b border-apple-border/80">
+                            <tr>
+                                <th class="px-4 py-3 whitespace-nowrap" data-i18n="spec.col_cut">부위명</th>
+                                <th class="px-4 py-3 whitespace-nowrap" data-i18n="spec.col_origin">원산지</th>
+                                <th class="px-4 py-3 whitespace-nowrap" data-i18n="spec.col_state">보관/상태</th>
+                                <th class="px-4 py-3 whitespace-nowrap" data-i18n="spec.col_pack">포장 단위</th>
+                                <th class="px-4 py-3 whitespace-nowrap" data-i18n="spec.col_fcl">FCL 적재량 (40ft)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="spec-tbody" class="divide-y divide-apple-border/60 text-apple-gray"></tbody>
+                    </table>
+                </div>
+                <div class="bg-apple-bg rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-apple-border/60">
+                    <p class="text-[11px] text-apple-gray" data-i18n="spec.note">* 실제 규격 및 적재량은 작업장(Packer) 사양 및 선적 시기에 따라 일부 변동될 수 있습니다.</p>
+                    <button type="button" id="spec-cta-btn" class="shrink-0 px-5 py-2 rounded-full bg-apple-dark hover:bg-black text-white text-xs font-medium btn-transition" data-i18n="spec.cta">
+                        이 품목 견적 요청하기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION MODAL (NO alert()) ==================== -->
+    <div id="apply-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-apple-border max-w-md w-full p-7 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-apple-dark" data-i18n="modal.title">지원 안내</h3>
+                <button onclick="closeApplyModal()" class="text-apple-gray hover:text-black p-1" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-sm text-apple-dark font-medium mb-2" id="modal-job-title"></p>
+            <p class="text-sm text-apple-gray leading-relaxed mb-6" data-i18n="modal.desc">
+                현재 시제작(프로토타입) 버전입니다. 정식 오픈 후 아래 이메일로 국·영문 이력서를 접수할 수 있습니다.
+            </p>
+            <div class="bg-apple-bg rounded-xl p-3.5 text-center text-sm font-medium text-apple-dark mb-6 border border-apple-border/60">
+                careers@valleandco.example
+            </div>
+            <button onclick="closeApplyModal()" class="w-full py-2.5 rounded-full bg-apple-dark text-white text-sm font-medium hover:bg-black btn-transition" data-i18n="modal.close">
+                닫기
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== DARK CHARCOAL TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-apple-dark text-white px-5 py-3 rounded-full text-xs sm:text-sm font-medium shadow-lg">
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- ==================== SCRIPT: TABS, MODALS, FILTERS, RFQ & 4-LANGUAGE TRANSLATION ==================== -->
+    <script>
+        // Complete translation dictionary (KO, EN, ES, PT)
+        const translations = {
+            ko: {
+                "brand.tagline": "South America Import Agent",
+                "nav.home": "Home",
+                "nav.products": "Products and service",
+                "nav.company": "Company",
+                "nav.careers": "Careers",
+                "home.eyebrow": "Premium South American Meat Brokerage",
+                "home.headline": "남미 최상위 육가공 기업과<br class='hidden sm:inline'> 대한민국을 잇는 프리미엄 에이전트",
+                "home.subtitle": "VALLE & CO.는 브라질, 칠레, 아르헨티나의 엄선된 육가공업체와 독점 에이전트 계약을 체결하고, 국내 수입 파트너사에 최상급 소고기·돼지고기·닭고기를 직접 연결합니다.",
+                "home.cta_primary": "Products and service 보기",
+                "home.cta_secondary": "회사 소개",
+                "home.hero_caption_top": "Direct Origin Partnership",
+                "home.hero_caption": "브라질 · 칠레 · 아르헨티나 → 대한민국",
+                "home.m1_label": "누적 중개 물량",
+                "home.m1_value": "25,000+ MT",
+                "home.m1_sub": "2020년 이후 누적 FCL 기준",
+                "home.m2_label": "공식 계약 파트너",
+                "home.m2_value": "18개사",
+                "home.m2_sub": "현지 메이저 육가공 패커",
+                "home.m3_label": "한국 수출 허용 작업장",
+                "home.m3_value": "24곳",
+                "home.m3_sub": "식약처 등록 인증 완료",
+                "home.m4_label": "주요 취급 국가",
+                "home.m4_value": "브라질 · 칠레 · 아르헨티나",
+                "home.m4_sub": "남미 현지 연락사무소 운영",
+                "home.hl1_title": "남미 핵심 산지 네트워크",
+                "home.hl1_desc": "브라질, 칠레, 아르헨티나의 수출 인증을 보유한 최상위 육가공업체와 직접 독점·전략적 에이전트 계약을 맺고 있습니다.",
+                "home.hl2_title": "3대 핵심 축산물 포트폴리오",
+                "home.hl2_desc": "엄격한 품질 기준을 통과한 프리미엄 소고기, 돼지고기, 닭고기 원육 및 가공 부위를 국내 수입 수요에 맞춰 공급 연결합니다.",
+                "home.hl3_title": "투명한 B2B 에이전트 모델",
+                "home.hl3_desc": "중간 유통 마진 없이 현지 공급사와 국내 수입사를 직접 매칭하며, 명확한 에이전트 수수료 체계를 기반으로 신뢰도 높은 거래를 지원합니다.",
+                "products.eyebrow": "Products and Service",
+                "products.title": "엄선된 남미 원육과 전문 에이전시 서비스",
+                "products.subtitle": "최고 등급의 남미산 축산물 소싱부터 국내 수입사 매칭, 계약 및 물류 조율까지 원스톱 B2B 중개 솔루션을 제공합니다.",
+                "products.categories_heading": "핵심 취급 품목",
+                "products.beef_title": "소고기 (Beef)",
+                "products.beef_origin": "주요 산지: 아르헨티나, 브라질",
+                "products.beef_desc": "광활한 팜파스 목초지에서 자란 목초 사육 및 곡물 비육 소고기. 호텔·파인다이닝 및 프리미엄 유통 채널에 적합한 부위를 직수입 연결합니다.",
+                "products.pork_title": "돼지고기 (Pork)",
+                "products.pork_origin": "주요 산지: 칠레, 브라질",
+                "products.pork_desc": "세계적 수준의 위생 기준과 방역 시스템을 갖춘 칠레·브라질산 돼지고기. 삼겹, 목심, 전지 등 국내 선호 부위를 안정적인 물량으로 중개합니다.",
+                "products.chicken_title": "닭고기 (Chicken)",
+                "products.chicken_origin": "주요 산지: 브라질",
+                "products.chicken_desc": "글로벌 가금류 수출 1위 브라질의 최첨단 가공 시설에서 생산된 정육, 가슴살, 윙 등 식자재 및 식품 제조용 프리미엄 계육을 연결합니다.",
+                "products.view_spec": "상세 스펙 시트 보기 →",
+                "products.service_heading": "B2B 에이전트 프로세스",
+                "products.service_subheading": "현지 공급사와 국내 수입사 간의 모든 거래 단계를 정밀하게 조율합니다.",
+                "products.s1_title": "독점 계약 매칭",
+                "products.s1_desc": "브라질·칠레·아르헨티나 검증된 육가공업체와 국내 수입 희망 기업의 수요를 정확히 매칭합니다.",
+                "products.s2_title": "품질 및 인증 검증",
+                "products.s2_desc": "수출 작업장 승인 여부, 위생 증명서, 이력 추적 시스템 및 제품 스펙을 사전에 철저히 검토합니다.",
+                "products.s3_title": "수입 물류 조율",
+                "products.s3_desc": "선적 일정, 냉장·냉동 컨테이너 운송, 통관 서류 조율 등 전 과정을 원활하게 지원합니다.",
+                "products.s4_title": "투명한 수수료 체계",
+                "products.s4_desc": "사전 합의된 에이전트 수수료 기반으로 거래의 투명성과 장기적인 파트너십 신뢰를 보장합니다.",
+                "partners.eyebrow": "Global Partners",
+                "partners.title": "공식 파트너사 및 작업장 인증",
+                "partners.subtitle": "식약처 한국 수출 허용 작업장 등록이 완료된 남미 검증 파트너사입니다.",
+                "partners.filter_all": "전체",
+                "partners.filter_brazil": "브라질 (SIF)",
+                "partners.filter_chile": "칠레 (SAG)",
+                "partners.filter_argentina": "아르헨티나 (SENASA)",
+                "partners.items_label": "주요 품목",
+                "rfq.eyebrow": "Request for Quote",
+                "rfq.title": "간편 수입 견적 요청 (RFQ)",
+                "rfq.subtitle": "원하시는 품목과 예상 물량을 남겨주시면 영업일 기준 24시간 이내에 최신 오퍼(Offer)를 회신해 드립니다.",
+                "rfq.label_company": "회사명 *",
+                "rfq.ph_company": "예: (주)한국푸드유통",
+                "rfq.label_manager": "담당자 성명 *",
+                "rfq.ph_manager": "예: 홍길동",
+                "rfq.label_contact": "연락처 (전화 또는 이메일) *",
+                "rfq.ph_contact": "예: 010-1234-5678 / buyer@company.com",
+                "rfq.label_product": "희망 품목 *",
+                "rfq.opt_none": "품목을 선택해 주세요",
+                "rfq.opt_beef": "소고기 (Beef)",
+                "rfq.opt_pork": "돼지고기 (Pork)",
+                "rfq.opt_chicken": "닭고기 (Chicken)",
+                "rfq.opt_mixed": "복합 품목 (Mixed)",
+                "rfq.label_message": "문의 내용 *",
+                "rfq.ph_message": "희망 부위, 예상 물량(FCL), 희망 선적 시기, 인도 조건(FOB/CFR/CIF) 등을 입력해 주세요.",
+                "rfq.submit": "무료 견적 및 오퍼 요청하기",
+                "rfq.error": "필수 입력 항목(회사명, 담당자 성명, 연락처, 희망 품목, 문의 내용)을 모두 입력해 주세요.",
+                "rfq.toast": "견적 요청이 성공적으로 접수되었습니다.",
+                "spec.col_cut": "부위명",
+                "spec.col_origin": "원산지",
+                "spec.col_state": "보관/상태",
+                "spec.col_pack": "포장 단위",
+                "spec.col_fcl": "FCL 적재량 (40ft)",
+                "spec.note": "* 실제 규격 및 적재량은 작업장(Packer) 사양 및 선적 시기에 따라 일부 변동될 수 있습니다.",
+                "spec.cta": "이 품목 견적 요청하기",
+                "company.eyebrow": "Company",
+                "company.title": "신뢰로 연결하는 글로벌 육류 수입의 기준",
+                "company.subtitle": "VALLE & CO.는 단순한 중개를 넘어, 남미의 우수한 육가공 생산자와 대한민국의 프리미엄 시장을 잇는 전략적 파트너입니다.",
+                "company.phil_title": "브랜드 철학",
+                "company.phil_p1": "우리는 최상의 품질은 산지와의 깊은 신뢰에서 시작된다고 믿습니다. 브라질, 칠레, 아르헨티나 현지의 엄선된 파트너사와 직접 소통하며, 한국의 엄격한 식품 안전 기준에 부합하는 제품만을 선별합니다.",
+                "company.phil_p2": "복잡한 수입 절차와 언어·문화적 장벽을 해소하고, 투명한 에이전트 수수료 정책을 통해 수입사와 수출사 모두가 장기적으로 성장할 수 있는 건강한 무역 생태계를 만들어 갑니다.",
+                "company.network_title": "남미 전략 산지 네트워크",
+                "company.brazil_title": "브라질 (Brazil)",
+                "company.brazil_desc": "세계 최대 수준의 닭고기·소고기·돼지고기 생산 거점. 대규모 자동화 설비를 갖춘 최상위 가공업체와 직결됩니다.",
+                "company.chile_title": "칠레 (Chile)",
+                "company.chile_desc": "청정 자연환경과 까다로운 위생·방역 시스템을 자랑하는 프리미엄 돼지고기 및 축산물 수출 파트너국입니다.",
+                "company.argentina_title": "아르헨티나 (Argentina)",
+                "company.argentina_desc": "전통적인 목초 사육으로 세계적인 명성을 가진 프리미엄 소고기 원육 공급망을 보유하고 있습니다.",
+                "company.flow_eyebrow": "Direct Trade Flow",
+                "company.flow_title": "중간 유통 거품을 뺀 직거래 에이전트 구조",
+                "company.flow_subtitle": "현지 육가공업체와 국내 수입업체를 직접 연결하여 원가의 투명성과 안정적인 공급망을 동시에 확보합니다.",
+                "company.flow_s1_title": "남미 육가공업체 (Packer)",
+                "company.flow_s1_desc": "브라질(SIF) · 칠레(SAG) · 아르헨티나(SENASA)<br>정식 등록 수출 작업장",
+                "company.flow_c1": "직접 오퍼 (Direct Offer)",
+                "company.flow_s2_title": "당사 (공식 에이전트)",
+                "company.flow_s2_desc": "원가 투명 공개 · 합리적 커미션<br>선적 · 검역 · 통관 서류 원스톱 지원",
+                "company.flow_c2": "직수입 계약 (Direct Contract)",
+                "company.flow_s3_title": "국내 수입업체 (Buyer)",
+                "company.flow_s3_desc": "육가공 · 유통 · 프랜차이즈 · 도매<br>L/C · T/T 직접 결제 안전 거래",
+                "company.val1_title": "정식 에이전트 계약",
+                "company.val1_desc": "남미 현지 대형 육가공업체와 직접 계약을 맺어 안정적인 물량 확보와 우선 배정 혜택을 제공합니다.",
+                "company.val2_title": "투명한 커미션 구조",
+                "company.val2_desc": "수출자 원본 인보이스(원가)를 투명하게 공개하고, 사전에 합의된 합리적인 에이전트 수수료만 정산합니다.",
+                "company.val3_title": "원스톱 무역 지원",
+                "company.val3_desc": "오퍼 조율 및 계약 체결부터 해상 선적 스케줄링, 축산물 위생증명서·검역 서류 검토까지 밀착 대응합니다.",
+                "company.hist_eyebrow": "History",
+                "company.hist_title": "주요 연혁",
+                "company.hist_sub": "2020 – 2026 지속 성장하는 남미 축산물 무역 전문 기업",
+                "company.h2020": "법인 설립 (부산 본사). 브라질 닭고기(SIF) 정식 에이전트 계약 체결.",
+                "company.h2022": "칠레 돼지고기 및 아르헨티나 소고기 파트너사 확대. 누적 중개 물량 10,000톤 돌파.",
+                "company.h2024": "상파울루 현지 연락사무소 개설. 서울 지사 오픈 및 주요 프랜차이즈 직거래 공급 개시.",
+                "company.h2026": "공식 파트너 18개사 · 수출 허용 작업장 24곳 확보. 누적 중개 물량 25,000톤 달성.",
+                "company.contact_title": "비즈니스 및 수입 제휴 문의",
+                "company.contact_office_label": "대한민국 본사",
+                "company.contact_office_val": "서울특별시 강남구 테헤란로 (시제작 주소)",
+                "company.contact_email_label": "이메일 문의",
+                "company.contact_phone_label": "대표 번호",
+                "company.contact_hours_label": "업무 시간",
+                "company.contact_hours_val": "평일 09:00 – 18:00 (KST)",
+                "careers.eyebrow": "Careers",
+                "careers.title": "글로벌 육류 무역의 미래를 함께 만들 인재를 찾습니다",
+                "careers.subtitle": "국제 무역, 축산·식품 산업, 또는 스페인어·포르투갈어·영어 커뮤니케이션 역량을 갖춘 전문가들의 지원을 기다립니다.",
+                "careers.open_positions": "채용 중인 포지션",
+                "careers.view_details": "상세 보기",
+                "careers.apply_now": "이 포지션에 지원하기 →",
+                "careers.j1_title": "Global Trade Agent Manager",
+                "careers.j1_meta": "서울 · 정규직 · 무역/영업",
+                "careers.j1_desc": "국내 주요 육류 수입사 및 유통 기업을 대상으로 남미산 원육 에이전트 계약을 발굴하고 총괄합니다. 무역 계약 실무 경험 및 영어/스페인어/포르투갈어 중 1개 이상 능통자를 우대합니다.",
+                "careers.j2_title": "South America Partner Coordinator",
+                "careers.j2_meta": "서울/하이브리드 · 정규직 · 해외 파트너 관리",
+                "careers.j2_desc": "브라질, 칠레, 아르헨티나 현지 육가공업체와의 일상 커뮤니케이션, 가격·물량 협의, 계약서 검토 및 출장 통역을 담당합니다. 스페인어 또는 포르투갈어 비즈니스 회화 필수.",
+                "careers.j3_title": "Import Operations Specialist",
+                "careers.j3_meta": "서울 · 정규직 · 물류/오퍼레이션",
+                "careers.j3_desc": "수입 축산물의 선적 스케줄 관리, 검역 및 통관 서류(B/L, 위생증명서 등) 검토, 에이전트 수수료 정산 실무를 수행합니다. 축산물 수입 오퍼레이션 경력자를 우대합니다.",
+                "footer.copyright": "© 2026 VALLE & CO. All rights reserved. South American Meat Import Agency.",
+                "modal.title": "지원 안내",
+                "modal.desc": "현재 시제작(프로토타입) 버전입니다. 정식 오픈 후 아래 이메일로 국·영문 이력서를 접수할 수 있습니다.",
+                "modal.close": "닫기"
+            },
+            en: {
+                "brand.tagline": "South America Import Agent",
+                "nav.home": "Home",
+                "nav.products": "Products and service",
+                "nav.company": "Company",
+                "nav.careers": "Careers",
+                "home.eyebrow": "Premium South American Meat Brokerage",
+                "home.headline": "Connecting Top South American Meat<br class='hidden sm:inline'> Processors with South Korea",
+                "home.subtitle": "VALLE & CO. signs exclusive agent agreements with premier meat processors in Brazil, Chile, and Argentina, directly linking top-grade beef, pork, and chicken to Korean importers.",
+                "home.cta_primary": "Explore Products & Service",
+                "home.cta_secondary": "About Company",
+                "home.hero_caption_top": "Direct Origin Partnership",
+                "home.hero_caption": "Brazil · Chile · Argentina to South Korea",
+                "home.m1_label": "Cumulative Volume",
+                "home.m1_value": "25,000+ MT",
+                "home.m1_sub": "Cumulative FCL since 2020",
+                "home.m2_label": "Official Partners",
+                "home.m2_value": "18 Partners",
+                "home.m2_sub": "Major local meat packers",
+                "home.m3_label": "Export Approved Plants",
+                "home.m3_value": "24 Plants",
+                "home.m3_sub": "MFDS registered & certified",
+                "home.m4_label": "Core Sourcing Countries",
+                "home.m4_value": "Brazil · Chile · Argentina",
+                "home.m4_sub": "Local liaison offices in South America",
+                "home.hl1_title": "Core Origin Network",
+                "home.hl1_desc": "We maintain direct exclusive and strategic agency agreements with export-certified meat processors across Brazil, Chile, and Argentina.",
+                "home.hl2_title": "Three Core Proteins",
+                "home.hl2_desc": "Strictly vetted premium beef, pork, and chicken cuts tailored to the quality demands of Korean importers and distributors.",
+                "home.hl3_title": "Transparent Agent Model",
+                "home.hl3_desc": "Direct B2B matching between overseas suppliers and domestic importers with a clear, commission-based brokerage structure.",
+                "products.eyebrow": "Products and Service",
+                "products.title": "Curated South American Meats & Agency Solutions",
+                "products.subtitle": "From sourcing top-tier origins to importer matching, contract negotiation, and logistics coordination—we deliver end-to-end B2B brokerage.",
+                "products.categories_heading": "Core Meat Categories",
+                "products.beef_title": "Beef",
+                "products.beef_origin": "Origins: Argentina, Brazil",
+                "products.beef_desc": "Grass-fed and grain-fed premium beef from the Pampas and leading ranches, ideal for luxury dining, hotels, and high-end retail.",
+                "products.pork_title": "Pork",
+                "products.pork_origin": "Origins: Chile, Brazil",
+                "products.pork_desc": "High-hygiene pork from Chile and Brazil with strict biosecurity standards. Stable supply of belly, collar, shoulder, and key Korean cuts.",
+                "products.chicken_title": "Chicken",
+                "products.chicken_origin": "Origin: Brazil",
+                "products.chicken_desc": "Sourced from Brazil's world-leading poultry processors—boneless leg meat, breast, and wings meeting rigorous food safety certifications.",
+                "products.view_spec": "View Spec Sheet →",
+                "products.service_heading": "B2B Agency Process",
+                "products.service_subheading": "We precisely coordinate every stage between South American exporters and Korean importers.",
+                "products.s1_title": "Exclusive Matching",
+                "products.s1_desc": "Accurate pairing of verified processors in Brazil, Chile, and Argentina with Korean import demands.",
+                "products.s2_title": "Quality Verification",
+                "products.s2_desc": "Thorough pre-review of plant export approvals, sanitary certificates, traceability, and product specifications.",
+                "products.s3_title": "Logistics Coordination",
+                "products.s3_desc": "Seamless support for shipping schedules, reefer container transit, and customs documentation.",
+                "products.s4_title": "Transparent Commission",
+                "products.s4_desc": "Pre-agreed agent commission structure ensuring full transparency and long-term partnership trust.",
+                "partners.eyebrow": "Global Partners",
+                "partners.title": "Official Partners & Plant Certifications",
+                "partners.subtitle": "Verified South American meat packers approved for export to South Korea (MFDS).",
+                "partners.filter_all": "All",
+                "partners.filter_brazil": "Brazil (SIF)",
+                "partners.filter_chile": "Chile (SAG)",
+                "partners.filter_argentina": "Argentina (SENASA)",
+                "partners.items_label": "Main Items",
+                "rfq.eyebrow": "Request for Quote",
+                "rfq.title": "Simple Import Quote Request (RFQ)",
+                "rfq.subtitle": "Submit your target product and volume, and our specialist will respond with the latest offer within 24 business hours.",
+                "rfq.label_company": "Company Name *",
+                "rfq.ph_company": "e.g., Korea Food Corp.",
+                "rfq.label_manager": "Contact Person *",
+                "rfq.ph_manager": "e.g., John Kim",
+                "rfq.label_contact": "Contact (Phone or Email) *",
+                "rfq.ph_contact": "e.g., +82-10-1234-5678 / buyer@company.com",
+                "rfq.label_product": "Target Product *",
+                "rfq.opt_none": "Select a product",
+                "rfq.opt_beef": "Beef",
+                "rfq.opt_pork": "Pork",
+                "rfq.opt_chicken": "Chicken",
+                "rfq.opt_mixed": "Mixed",
+                "rfq.label_message": "Inquiry Details *",
+                "rfq.ph_message": "Specify cuts, estimated volume (FCL), shipment window, and terms (FOB/CFR/CIF).",
+                "rfq.submit": "Submit Quote & Offer Request",
+                "rfq.error": "Please fill in all required fields (Company, Contact Person, Contact, Product, Message).",
+                "rfq.toast": "Your quote request has been submitted successfully.",
+                "spec.col_cut": "Cut",
+                "spec.col_origin": "Origin",
+                "spec.col_state": "Storage",
+                "spec.col_pack": "Packaging",
+                "spec.col_fcl": "40ft FCL Load",
+                "spec.note": "* Actual specs and load weights may vary by plant (Packer) and shipment timing.",
+                "spec.cta": "Request Quote for this Item",
+                "company.eyebrow": "Company",
+                "company.title": "The Standard for Trust in Global Meat Imports",
+                "company.subtitle": "Beyond brokerage, VALLE & CO. serves as a strategic bridge between South America's finest producers and Korea's premium market.",
+                "company.phil_title": "Brand Philosophy",
+                "company.phil_p1": "We believe true quality begins with deep trust at the origin. By working directly with selected partners in Brazil, Chile, and Argentina, we offer only products that meet Korea's highest food safety standards.",
+                "company.phil_p2": "We remove language, cultural, and regulatory barriers while maintaining a transparent commission model so both exporters and importers grow sustainably together.",
+                "company.network_title": "Strategic Origin Network",
+                "company.brazil_title": "Brazil",
+                "company.brazil_desc": "A global powerhouse in poultry, beef, and pork production, directly connected to leading automated processing plants.",
+                "company.chile_title": "Chile",
+                "company.chile_desc": "Renowned for its pristine environment and stringent biosecurity standards for premium pork exports.",
+                "company.argentina_title": "Argentina",
+                "company.argentina_desc": "Home to world-famous pasture-raised beef supply chains with unmatched culinary heritage.",
+                "company.flow_eyebrow": "Direct Trade Flow",
+                "company.flow_title": "Direct Agency Structure Without Middlemen",
+                "company.flow_subtitle": "We directly connect South American meat packers with Korean importers to ensure full price transparency and supply stability.",
+                "company.flow_s1_title": "South America Packers",
+                "company.flow_s1_desc": "Brazil (SIF) · Chile (SAG) · Argentina (SENASA)<br>Officially registered export plants",
+                "company.flow_c1": "Direct Offer",
+                "company.flow_s2_title": "VALLE & CO. (Official Agent)",
+                "company.flow_s2_desc": "Transparent cost disclosure · Fair commission<br>One-stop shipping, quarantine & customs support",
+                "company.flow_c2": "Direct Contract",
+                "company.flow_s3_title": "Korea Importers (Buyer)",
+                "company.flow_s3_desc": "Processors · Distributors · Franchises · Wholesalers<br>Secure direct L/C & T/T payment",
+                "company.val1_title": "Official Agency Contracts",
+                "company.val1_desc": "Direct agreements with leading local packers secure stable volume and priority allocation.",
+                "company.val2_title": "Transparent Commission",
+                "company.val2_desc": "Original exporter invoices are disclosed openly, settling only a pre-agreed, reasonable agent fee.",
+                "company.val3_title": "One-Stop Trade Support",
+                "company.val3_desc": "Hands-on coordination from offer negotiation and contracts to ocean shipping, sanitary certificates, and customs review.",
+                "company.hist_eyebrow": "History",
+                "company.hist_title": "Milestones",
+                "company.hist_sub": "2020 – 2026 Steady growth in South American meat trade",
+                "company.h2020": "Company founded (Busan HQ). Signed official agency agreement for Brazilian poultry (SIF).",
+                "company.h2022": "Expanded into Chilean pork and Argentine beef partnerships. Surpassed 10,000 MT cumulative volume.",
+                "company.h2024": "Opened São Paulo liaison office and Seoul branch. Initiated direct supply for major franchises.",
+                "company.h2026": "Reached 18 official partners and 24 approved export plants. Achieved 25,000 MT cumulative volume.",
+                "company.contact_title": "Business & Import Inquiries",
+                "company.contact_office_label": "Korea Headquarters",
+                "company.contact_office_val": "Teheran-ro, Gangnam-gu, Seoul (Prototype Address)",
+                "company.contact_email_label": "Email",
+                "company.contact_phone_label": "Telephone",
+                "company.contact_hours_label": "Business Hours",
+                "company.contact_hours_val": "Mon–Fri 09:00 – 18:00 (KST)",
+                "careers.eyebrow": "Careers",
+                "careers.title": "Join Us in Shaping Global Meat Trade",
+                "careers.subtitle": "We welcome applications from professionals with expertise in international trade, the meat industry, or Spanish, Portuguese, and English communication.",
+                "careers.open_positions": "Open Positions",
+                "careers.view_details": "View Details",
+                "careers.apply_now": "Apply for this position →",
+                "careers.j1_title": "Global Trade Agent Manager",
+                "careers.j1_meta": "Seoul, KR · Full-time · Trade & Sales",
+                "careers.j1_desc": "Lead B2B agency contract acquisition with major Korean meat importers and distributors. Experience in international trade and fluency in English, Spanish, or Portuguese preferred.",
+                "careers.j2_title": "South America Partner Coordinator",
+                "careers.j2_meta": "Seoul / Hybrid · Full-time · Partner Relations",
+                "careers.j2_desc": "Manage daily communications, price/volume negotiations, and contract reviews with processors in Brazil, Chile, and Argentina. Business fluency in Spanish or Portuguese required.",
+                "careers.j3_title": "Import Operations Specialist",
+                "careers.j3_meta": "Seoul, KR · Full-time · Logistics & Operations",
+                "careers.j3_desc": "Oversee shipping schedules, quarantine/customs documents (B/L, health certificates), and agent commission settlements. Prior meat import ops experience preferred.",
+                "footer.copyright": "© 2026 VALLE & CO. All rights reserved. South American Meat Import Agency.",
+                "modal.title": "Application Information",
+                "modal.desc": "This is a prototype version. Once launched, resumes can be submitted directly to the email below.",
+                "modal.close": "Close"
+            },
+            es: {
+                "brand.tagline": "Agente de Importación Sudamérica",
+                "nav.home": "Inicio",
+                "nav.products": "Productos y servicios",
+                "nav.company": "Compañía",
+                "nav.careers": "Carreras",
+                "home.eyebrow": "Corretaje Premium de Carnes Sudamericanas",
+                "home.headline": "Conectando a los mejores procesadores<br class='hidden sm:inline'> de Sudamérica con Corea del Sur",
+                "home.subtitle": "VALLE & CO. firma acuerdos de representación exclusiva con los principales procesadores de Brasil, Chile y Argentina, conectando carne de res, cerdo y pollo premium con importadores coreanos.",
+                "home.cta_primary": "Ver Productos y servicios",
+                "home.cta_secondary": "Sobre la compañía",
+                "home.hero_caption_top": "Alianza Directa de Origen",
+                "home.hero_caption": "Brasil · Chile · Argentina a Corea del Sur",
+                "home.m1_label": "Volumen Acumulado",
+                "home.m1_value": "25,000+ MT",
+                "home.m1_sub": "FCL acumulado desde 2020",
+                "home.m2_label": "Socios Oficiales",
+                "home.m2_value": "18 Socios",
+                "home.m2_sub": "Principales frigoríficos locales",
+                "home.m3_label": "Plantas Autorizadas",
+                "home.m3_value": "24 Plantas",
+                "home.m3_sub": "Registradas y certificadas ante MFDS",
+                "home.m4_label": "Países de Origen",
+                "home.m4_value": "Brasil · Chile · Argentina",
+                "home.m4_sub": "Oficinas locales en Sudamérica",
+                "home.hl1_title": "Red de Origen Clave",
+                "home.hl1_desc": "Mantenemos contratos exclusivos y estratégicos con plantas procesadoras certificadas para exportación en Brasil, Chile y Argentina.",
+                "home.hl2_title": "Tres Proteínas Principales",
+                "home.hl2_desc": "Carne de res, cerdo y pollo premium rigurosamente seleccionados para satisfacer la demanda del mercado coreano.",
+                "home.hl3_title": "Modelo Transparente",
+                "home.hl3_desc": "Conexión directa B2B entre exportadores e importadores bajo una estructura clara de comisión de agencia.",
+                "products.eyebrow": "Productos y Servicios",
+                "products.title": "Carnes Selectas y Soluciones de Agencia",
+                "products.subtitle": "Desde el origen hasta la coordinación logística y contractual, ofrecemos intermediación B2B integral.",
+                "products.categories_heading": "Categorías Principales",
+                "products.beef_title": "Carne de Res (Beef)",
+                "products.beef_origin": "Origen: Argentina, Brasil",
+                "products.beef_desc": "Cortes premium alimentados a pasto y grano, ideales para alta gastronomía, hoteles y distribución selecta.",
+                "products.pork_title": "Carne de Cerdo (Pork)",
+                "products.pork_origin": "Origen: Chile, Brasil",
+                "products.pork_desc": "Cerdo con los más altos estándares sanitarios y de bioseguridad, con suministro estable de cortes clave para Corea.",
+                "products.chicken_title": "Carne de Pollo (Chicken)",
+                "products.chicken_origin": "Origen: Brasil",
+                "products.chicken_desc": "Proveniente de los principales productores avícolas de Brasil: pechuga, muslo deshuesado y alas certificadas.",
+                "products.view_spec": "Ver Ficha Técnica →",
+                "products.service_heading": "Proceso de Agencia B2B",
+                "products.service_subheading": "Coordinamos con precisión cada etapa entre exportadores sudamericanos e importadores coreanos.",
+                "products.s1_title": "Emparejamiento Exclusivo",
+                "products.s1_desc": "Conectamos plantas verificadas de Brasil, Chile y Argentina con la demanda de importadores en Corea.",
+                "products.s2_title": "Verificación de Calidad",
+                "products.s2_desc": "Revisión previa de aprobaciones de exportación, certificados sanitarios, trazabilidad y especificaciones.",
+                "products.s3_title": "Coordinación Logística",
+                "products.s3_desc": "Soporte fluido en embarques, contenedores refrigerados y documentación aduanera.",
+                "products.s4_title": "Comisión Transparente",
+                "products.s4_desc": "Estructura de comisión acordada previamente que garantiza confianza y relaciones a largo plazo.",
+                "partners.eyebrow": "Socios Globales",
+                "partners.title": "Socios Oficiales y Certificaciones",
+                "partners.subtitle": "Frigoríficos sudamericanos verificados y habilitados por el MFDS de Corea.",
+                "partners.filter_all": "Todos",
+                "partners.filter_brazil": "Brasil (SIF)",
+                "partners.filter_chile": "Chile (SAG)",
+                "partners.filter_argentina": "Argentina (SENASA)",
+                "partners.items_label": "Productos",
+                "rfq.eyebrow": "Solicitud de Cotización",
+                "rfq.title": "Solicitud Rápida de Cotización (RFQ)",
+                "rfq.subtitle": "Deje el producto y volumen deseado; responderemos con la última oferta en 24 horas hábiles.",
+                "rfq.label_company": "Empresa *",
+                "rfq.ph_company": "Ej: Importadora Sur S.A.",
+                "rfq.label_manager": "Persona de Contacto *",
+                "rfq.ph_manager": "Ej: Carlos Pérez",
+                "rfq.label_contact": "Teléfono o Correo *",
+                "rfq.ph_contact": "Ej: buyer@company.com",
+                "rfq.label_product": "Producto Deseado *",
+                "rfq.opt_none": "Seleccione un producto",
+                "rfq.opt_beef": "Carne de Res (Beef)",
+                "rfq.opt_pork": "Carne de Cerdo (Pork)",
+                "rfq.opt_chicken": "Carne de Pollo (Chicken)",
+                "rfq.opt_mixed": "Mixto",
+                "rfq.label_message": "Detalles de la Consulta *",
+                "rfq.ph_message": "Indique cortes, volumen (FCL), fecha de embarque y condición (FOB/CFR/CIF).",
+                "rfq.submit": "Enviar Solicitud de Cotización",
+                "rfq.error": "Por favor complete todos los campos obligatorios.",
+                "rfq.toast": "Su solicitud de cotización ha sido enviada con éxito.",
+                "spec.col_cut": "Corte",
+                "spec.col_origin": "Origen",
+                "spec.col_state": "Estado",
+                "spec.col_pack": "Empaque",
+                "spec.col_fcl": "Carga 40ft FCL",
+                "spec.note": "* Las especificaciones reales pueden variar según la planta y el período de embarque.",
+                "spec.cta": "Solicitar Cotización de este Producto",
+                "company.eyebrow": "Compañía",
+                "company.title": "El Estándar de Confianza en Importación Global",
+                "company.subtitle": "Más allá de la intermediación, VALLE & CO. es el socio estratégico entre Sudamérica y el mercado premium de Corea.",
+                "company.phil_title": "Filosofía de Marca",
+                "company.phil_p1": "Creemos que la calidad comienza con la confianza en el origen. Trabajamos directamente con socios en Brasil, Chile y Argentina.",
+                "company.phil_p2": "Eliminamos barreras culturales y de idioma, impulsando un crecimiento sostenible mediante comisiones transparentes.",
+                "company.network_title": "Red Estratégica de Origen",
+                "company.brazil_title": "Brasil",
+                "company.brazil_desc": "Potencia mundial en aves, res y cerdo, con plantas automatizadas de primer nivel.",
+                "company.chile_title": "Chile",
+                "company.chile_desc": "Reconocido por su entorno prístino y estrictos estándares sanitarios en exportación de cerdo.",
+                "company.argentina_title": "Argentina",
+                "company.argentina_desc": "Famosa mundialmente por su ganadería pastoril y tradición cárnica de excelencia.",
+                "company.flow_eyebrow": "Direct Trade Flow",
+                "company.flow_title": "Estructura de Agencia Directa sin Intermediarios",
+                "company.flow_subtitle": "Conectamos directamente a los frigoríficos de Sudamérica con importadores coreanos para garantizar transparencia y estabilidad.",
+                "company.flow_s1_title": "Frigoríficos de Sudamérica",
+                "company.flow_s1_desc": "Brasil (SIF) · Chile (SAG) · Argentina (SENASA)<br>Plantas de exportación oficialmente registradas",
+                "company.flow_c1": "Oferta Directa",
+                "company.flow_s2_title": "VALLE & CO. (Agente Oficial)",
+                "company.flow_s2_desc": "Transparencia de costos · Comisión justa<br>Soporte integral de embarque, cuarentena y aduanas",
+                "company.flow_c2": "Contrato Directo",
+                "company.flow_s3_title": "Importadores en Corea",
+                "company.flow_s3_desc": "Procesadores · Distribuidores · Franquicias · Mayoristas<br>Pago directo y seguro vía L/C y T/T",
+                "company.val1_title": "Contratos Oficiales de Agencia",
+                "company.val1_desc": "Acuerdos directos con grandes frigoríficos locales garantizan volumen estable y asignación prioritaria.",
+                "company.val2_title": "Comisión Transparente",
+                "company.val2_desc": "Compartimos las facturas originales del exportador y cobramos únicamente la comisión acordada previamente.",
+                "company.val3_title": "Soporte Comercial Integral",
+                "company.val3_desc": "Acompañamiento desde la negociación y firma de contratos hasta embarques, certificados sanitarios y aduanas.",
+                "company.hist_eyebrow": "Historia",
+                "company.hist_title": "Hitos Principales",
+                "company.hist_sub": "2020 – 2026 Crecimiento continuo en comercio cárnico",
+                "company.h2020": "Fundación de la empresa (Sede Busan). Contrato oficial de agencia para pollo de Brasil (SIF).",
+                "company.h2022": "Expansión a cerdo de Chile y carne bovina de Argentina. Más de 10,000 MT acumuladas.",
+                "company.h2024": "Apertura de oficina en São Paulo y sucursal en Seúl. Suministro directo a grandes franquicias.",
+                "company.h2026": "18 socios oficiales y 24 plantas autorizadas aseguradas. 25,000 MT de volumen acumulado alcanzado.",
+                "company.contact_title": "Consultas Comerciales",
+                "company.contact_office_label": "Sede Corea",
+                "company.contact_office_val": "Teheran-ro, Gangnam-gu, Seúl (Prototipo)",
+                "company.contact_email_label": "Correo Electrónico",
+                "company.contact_phone_label": "Teléfono",
+                "company.contact_hours_label": "Horario",
+                "company.contact_hours_val": "Lun–Vie 09:00 – 18:00 (KST)",
+                "careers.eyebrow": "Carreras",
+                "careers.title": "Únete para construir el futuro del comercio global",
+                "careers.subtitle": "Buscamos talento con experiencia en comercio internacional, industria cárnica o dominio de español, portugués e inglés.",
+                "careers.open_positions": "Vacantes Abiertas",
+                "careers.view_details": "Ver detalles",
+                "careers.apply_now": "Postularse a esta posición →",
+                "careers.j1_title": "Global Trade Agent Manager",
+                "careers.j1_meta": "Seúl · Tiempo completo · Ventas y Comercio",
+                "careers.j1_desc": "Liderar la adquisición de contratos de agencia con importadores coreanos. Se valora dominio de inglés, español o portugués.",
+                "careers.j2_title": "South America Partner Coordinator",
+                "careers.j2_meta": "Seúl / Híbrido · Tiempo completo · Socios",
+                "careers.j2_desc": "Comunicación diaria y negociación con procesadores en Brasil, Chile y Argentina. Español o portugués fluido requerido.",
+                "careers.j3_title": "Import Operations Specialist",
+                "careers.j3_meta": "Seúl · Tiempo completo · Logística",
+                "careers.j3_desc": "Gestión de embarques, documentos sanitarios y aduaneros, y liquidación de comisiones.",
+                "footer.copyright": "© 2026 VALLE & CO. Todos los derechos reservados.",
+                "modal.title": "Información de Postulación",
+                "modal.desc": "Esta es una versión prototipo. Al lanzarse, los currículums podrán enviarse al correo indicado.",
+                "modal.close": "Cerrar"
+            },
+            pt: {
+                "brand.tagline": "Agente de Importação América do Sul",
+                "nav.home": "Início",
+                "nav.products": "Produtos e serviços",
+                "nav.company": "Empresa",
+                "nav.careers": "Carreiras",
+                "home.eyebrow": "Corretagem Premium de Carnes Sul-Americanas",
+                "home.headline": "Conectando os melhores frigoríficos<br class='hidden sm:inline'> da América do Sul à Coreia do Sul",
+                "home.subtitle": "A VALLE & CO. firma contratos de representação exclusiva com os principais frigoríficos do Brasil, Chile e Argentina, conectando carne bovina, suína e de frango premium a importadores coreanos.",
+                "home.cta_primary": "Ver Produtos e serviços",
+                "home.cta_secondary": "Sobre a Empresa",
+                "home.hero_caption_top": "Parceria Direta de Origem",
+                "home.hero_caption": "Brasil · Chile · Argentina para a Coreia do Sul",
+                "home.m1_label": "Volume Acumulado",
+                "home.m1_value": "25,000+ MT",
+                "home.m1_sub": "FCL acumulado desde 2020",
+                "home.m2_label": "Parceiros Oficiais",
+                "home.m2_value": "18 Parceiros",
+                "home.m2_sub": "Principais frigoríficos locais",
+                "home.m3_label": "Plantas Habilitadas",
+                "home.m3_value": "24 Plantas",
+                "home.m3_sub": "Registradas e certificadas pelo MFDS",
+                "home.m4_label": "Países de Origem",
+                "home.m4_value": "Brasil · Chile · Argentina",
+                "home.m4_sub": "Escritórios locais na América do Sul",
+                "home.hl1_title": "Rede de Origem Estratégica",
+                "home.hl1_desc": "Mantemos contratos exclusivos e estratégicos com frigoríficos certificados para exportação no Brasil, Chile e Argentina.",
+                "home.hl2_title": "Três Proteínas Principais",
+                "home.hl2_desc": "Carne bovina, suína e de frango rigorosamente selecionadas para atender à demanda premium da Coreia.",
+                "home.hl3_title": "Modelo Transparente",
+                "home.hl3_desc": "Conexão direta B2B entre exportadores e importadores com uma estrutura clara de comissão de agência.",
+                "products.eyebrow": "Produtos e Serviços",
+                "products.title": "Carnes Selecionadas e Soluções de Agência",
+                "products.subtitle": "Da origem à coordenação logística e contratual, oferecemos intermediação B2B completa.",
+                "products.categories_heading": "Categorias Principais",
+                "products.beef_title": "Carne Bovina (Beef)",
+                "products.beef_origin": "Origem: Argentina, Brasil",
+                "products.beef_desc": "Cortes premium criados a pasto e grãos, ideais para alta gastronomia, hotéis e varejo de luxo.",
+                "products.pork_title": "Carne Suína (Pork)",
+                "products.pork_origin": "Origem: Chile, Brasil",
+                "products.pork_desc": "Carne suína com os mais altos padrões sanitários e de biossegurança, com fornecimento estável para a Coreia.",
+                "products.chicken_title": "Carne de Frango (Chicken)",
+                "products.chicken_origin": "Origem: Brasil",
+                "products.chicken_desc": "Proveniente dos maiores produtores avícolas do Brasil: peito, sobrecoxa desossada e asas certificadas.",
+                "products.view_spec": "Ver Ficha Técnica →",
+                "products.service_heading": "Processo de Agência B2B",
+                "products.service_subheading": "Coordenamos com precisão cada etapa entre exportadores sul-americanos e importadores coreanos.",
+                "products.s1_title": "Conexão Exclusiva",
+                "products.s1_desc": "Alinhamento preciso entre frigoríficos verificados do Brasil, Chile e Argentina e importadores coreanos.",
+                "products.s2_title": "Verificação de Qualidade",
+                "products.s2_desc": "Revisão prévia de habilitações de exportação, certificados sanitários, rastreabilidade e especificações.",
+                "products.s3_title": "Coordenação Logística",
+                "products.s3_desc": "Suporte em cronogramas de embarque, contêineres refrigerados e documentação aduaneira.",
+                "products.s4_title": "Comissão Transparente",
+                "products.s4_desc": "Estrutura de comissão previamente acordada garantindo confiança e parcerias de longo prazo.",
+                "partners.eyebrow": "Parceiros Globais",
+                "partners.title": "Parceiros Oficiais e Certificações",
+                "partners.subtitle": "Frigoríficos sul-americanos verificados e habilitados pelo MFDS da Coreia.",
+                "partners.filter_all": "Todos",
+                "partners.filter_brazil": "Brasil (SIF)",
+                "partners.filter_chile": "Chile (SAG)",
+                "partners.filter_argentina": "Argentina (SENASA)",
+                "partners.items_label": "Produtos",
+                "rfq.eyebrow": "Solicitação de Cotação",
+                "rfq.title": "Solicitação Rápida de Cotação (RFQ)",
+                "rfq.subtitle": "Informe o produto e o volume estimado; responderemos com a última oferta em até 24 horas úteis.",
+                "rfq.label_company": "Empresa *",
+                "rfq.ph_company": "Ex: Importadora Brasil Ltda.",
+                "rfq.label_manager": "Responsável *",
+                "rfq.ph_manager": "Ex: João Silva",
+                "rfq.label_contact": "Telefone ou E-mail *",
+                "rfq.ph_contact": "Ex: buyer@company.com",
+                "rfq.label_product": "Produto Desejado *",
+                "rfq.opt_none": "Selecione um produto",
+                "rfq.opt_beef": "Carne Bovina (Beef)",
+                "rfq.opt_pork": "Carne Suína (Pork)",
+                "rfq.opt_chicken": "Carne de Frango (Chicken)",
+                "rfq.opt_mixed": "Misto",
+                "rfq.label_message": "Detalhes da Consulta *",
+                "rfq.ph_message": "Informe cortes, volume (FCL), embarque e condição (FOB/CFR/CIF).",
+                "rfq.submit": "Enviar Solicitação de Cotação",
+                "rfq.error": "Por favor, preencha todos os campos obrigatórios.",
+                "rfq.toast": "Sua solicitação de cotação foi enviada com sucesso.",
+                "spec.col_cut": "Corte",
+                "spec.col_origin": "Origem",
+                "spec.col_state": "Estado",
+                "spec.col_pack": "Embalagem",
+                "spec.col_fcl": "Carga 40ft FCL",
+                "spec.note": "* As especificações reais podem variar conforme a planta e o período de embarque.",
+                "spec.cta": "Solicitar Cotação deste Produto",
+                "company.eyebrow": "Empresa",
+                "company.title": "O Padrão de Confiança na Importação Global",
+                "company.subtitle": "Além da intermediação, a VALLE & CO. é o parceiro estratégico entre a América do Sul e o mercado premium coreano.",
+                "company.phil_title": "Filosofia da Marca",
+                "company.phil_p1": "Acreditamos que a qualidade começa com confiança na origem. Trabalhamos diretamente com parceiros no Brasil, Chile e Argentina.",
+                "company.phil_p2": "Eliminamos barreiras culturais e de idioma, promovendo crescimento sustentável com comissões transparentes.",
+                "company.network_title": "Rede Estratégica de Origem",
+                "company.brazil_title": "Brasil",
+                "company.brazil_desc": "Potência global em aves, bovinos e suínos, conectado diretamente a plantas automatizadas de alto padrão.",
+                "company.chile_title": "Chile",
+                "company.chile_desc": "Reconhecido pelo ambiente preservado e rigorosos padrões sanitários na exportação de suínos.",
+                "company.argentina_title": "Argentina",
+                "company.argentina_desc": "Mundialmente famosa pela pecuária a pasto e tradição em carne bovina de excelência.",
+                "company.flow_eyebrow": "Direct Trade Flow",
+                "company.flow_title": "Estrutura de Agência Direta sem Intermediários",
+                "company.flow_subtitle": "Conectamos diretamente frigoríficos da América do Sul a importadores coreanos garantindo transparência e estabilidade.",
+                "company.flow_s1_title": "Frigoríficos da América do Sul",
+                "company.flow_s1_desc": "Brasil (SIF) · Chile (SAG) · Argentina (SENASA)<br>Plantas de exportação oficialmente registradas",
+                "company.flow_c1": "Oferta Direta",
+                "company.flow_s2_title": "VALLE & CO. (Agente Oficial)",
+                "company.flow_s2_desc": "Transparência de custos · Comissão justa<br>Suporte completo em embarque, quarentena e alfândega",
+                "company.flow_c2": "Contrato Direto",
+                "company.flow_s3_title": "Importadores na Coreia",
+                "company.flow_s3_desc": "Processadores · Distribuidores · Franquias · Atacado<br>Pagamento direto e seguro via L/C e T/T",
+                "company.val1_title": "Contratos Oficiais de Agência",
+                "company.val1_desc": "Acordos diretos com grandes frigoríficos locais garantem volume estável e alocação prioritária.",
+                "company.val2_title": "Comissão Transparente",
+                "company.val2_desc": "Apresentamos as faturas originais do exportador e liquidamos apenas a comissão previamente acordada.",
+                "company.val3_title": "Suporte Comercial Completo",
+                "company.val3_desc": "Acompanhamento desde a negociação e contrato até o embarque, certificados sanitários e documentação aduaneira.",
+                "company.hist_eyebrow": "História",
+                "company.hist_title": "Principais Marcos",
+                "company.hist_sub": "2020 – 2026 Crescimento contínuo no comércio de carnes",
+                "company.h2020": "Fundação da empresa (Sede Busan). Contrato oficial de representação para frango do Brasil (SIF).",
+                "company.h2022": "Expansão para suínos do Chile e bovinos da Argentina. Ultrapassamos 10,000 MT acumuladas.",
+                "company.h2024": "Abertura do escritório em São Paulo e filial em Seul. Fornecimento direto para grandes franquias.",
+                "company.h2026": "18 parceiros oficiais e 24 plantas habilitadas asseguradas. Marca de 25,000 MT acumuladas alcançada.",
+                "company.contact_title": "Contato Comercial",
+                "company.contact_office_label": "Sede Coreia",
+                "company.contact_office_val": "Teheran-ro, Gangnam-gu, Seul (Protótipo)",
+                "company.contact_email_label": "E-mail",
+                "company.contact_phone_label": "Telefone",
+                "company.contact_hours_label": "Horário",
+                "company.contact_hours_val": "Seg–Sex 09:00 – 18:00 (KST)",
+                "careers.eyebrow": "Carreiras",
+                "careers.title": "Junte-se a nós no futuro do comércio global",
+                "careers.subtitle": "Buscamos profissionais com experiência em comércio internacional, setor de carnes ou fluência em português, espanhol e inglês.",
+                "careers.open_positions": "Vagas Abertas",
+                "careers.view_details": "Ver detalhes",
+                "careers.apply_now": "Candidatar-se a esta vaga →",
+                "careers.j1_title": "Global Trade Agent Manager",
+                "careers.j1_meta": "Seul · Tempo integral · Vendas e Comércio",
+                "careers.j1_desc": "Liderar a captação de contratos de agência com importadores coreanos. Inglês, espanhol ou português desejável.",
+                "careers.j2_title": "South America Partner Coordinator",
+                "careers.j2_meta": "Seul / Híbrido · Tempo integral · Parceiros",
+                "careers.j2_desc": "Comunicação diária e negociação com frigoríficos no Brasil, Chile e Argentina. Português ou espanhol fluente obrigatório.",
+                "careers.j3_title": "Import Operations Specialist",
+                "careers.j3_meta": "Seul · Tempo integral · Logística",
+                "careers.j3_desc": "Gestão de embarques, documentos sanitários e aduaneiros, e liquidação de comissões.",
+                "footer.copyright": "© 2026 VALLE & CO. Todos os direitos reservados.",
+                "modal.title": "Informações de Candidatura",
+                "modal.desc": "Esta é uma versão protótipo. Após o lançamento, os currículos poderão ser enviados para o e-mail abaixo.",
+                "modal.close": "Fechar"
+            }
+        };
+
+        // 1.3 Detailed Spec Sheet Modal Data
+        const specData = {
+            beef: {
+                badge: "BEEF SPECIFICATION",
+                title: { ko: "소고기 (Beef) 부위별 상세 스펙 시트", en: "Beef Detailed Spec Sheet", es: "Ficha Técnica de Carne de Res", pt: "Ficha Técnica de Carne Bovina" },
+                desc: { ko: "아르헨티나·브라질·칠레산 곡물비육 및 목초비육 냉동/냉장 소고기 대표 규격입니다.", en: "Standard specs for grain-fed & grass-fed beef from Argentina, Brazil, and Chile.", es: "Especificaciones estándar de carne bovina de Argentina, Brasil y Chile.", pt: "Especificações padrão de carne bovina da Argentina, Brasil e Chile." },
+                rows: [
+                    ["Ribeye / Striploin", "Argentina / Chile", "Chilled · Frozen (VP)", "18–20kg / Box", "24–26 MT"],
+                    ["Tenderloin", "Argentina / Brazil", "Chilled · Frozen (VP)", "16–18kg / Box", "23–25 MT"],
+                    ["Short Rib", "Brazil / Argentina", "Frozen (IWP / VP)", "20kg / Box", "25–27 MT"],
+                    ["Brisket", "Brazil / Argentina", "Frozen (VP)", "20–22kg / Box", "26–27 MT"],
+                    ["Chuck Roll", "Argentina / Chile", "Frozen (VP)", "20kg / Box", "26 MT"]
+                ]
+            },
+            pork: {
+                badge: "PORK SPECIFICATION",
+                title: { ko: "돼지고기 (Pork) 부위별 상세 스펙 시트", en: "Pork Detailed Spec Sheet", es: "Ficha Técnica de Carne de Cerdo", pt: "Ficha Técnica de Carne Suína" },
+                desc: { ko: "칠레·브라질 청정 산지에서 생산된 고품질 냉동 돼지고기 대표 규격입니다.", en: "Standard specs for premium frozen pork sourced from Chile and Brazil.", es: "Especificaciones estándar de cerdo congelado de Chile y Brasil.", pt: "Especificações padrão de carne suína congelada do Chile e Brasil." },
+                rows: [
+                    ["Belly (Boneless)", "Chile / Brazil", "Frozen (Layer / IWP)", "15–20kg / Box", "26–27 MT"],
+                    ["Collar / Boston Butt", "Chile / Brazil", "Frozen (VP / IWP)", "18–20kg / Box", "26–27 MT"],
+                    ["Picnic / Shoulder", "Chile / Brazil", "Frozen (Bulk / IWP)", "20kg / Box", "27 MT"],
+                    ["Back Rib / Spare Rib", "Chile / Brazil", "Frozen (VP)", "15kg / Box", "25–26 MT"]
+                ]
+            },
+            chicken: {
+                badge: "POULTRY SPECIFICATION",
+                title: { ko: "닭고기 (Chicken) 부위별 상세 스펙 시트", en: "Poultry Detailed Spec Sheet", es: "Ficha Técnica de Pollo", pt: "Ficha Técnica de Frango" },
+                desc: { ko: "브라질 SIF 등록 및 Halal 인증 작업장에서 생산되는 외식/프랜차이즈용 닭고기 규격입니다.", en: "Standard specs for Brazilian SIF-registered, Halal-certified poultry.", es: "Especificaciones estándar de pollo brasileño SIF y Halal.", pt: "Especificações padrão de frango brasileiro SIF e Halal." },
+                rows: [
+                    ["Chicken Leg Boneless", "Brazil", "Frozen (2kg×6)", "12kg / Box", "27 MT"],
+                    ["Chicken Breast", "Brazil", "Frozen (IQF / IWP)", "12–15kg / Box", "27 MT"],
+                    ["Mid-joint Wing", "Brazil", "Frozen (Bulk / 2kg)", "10–15kg / Box", "26–27 MT"],
+                    ["Skinless Boneless", "Brazil", "Frozen (2kg×6)", "12kg / Box", "27 MT"]
+                ]
+            }
+        };
+
+        // 1.4 Official Partners Data
+        const partnersData = [
+            { name: "Frigorífico Sul Brasil S.A.", country: "brazil", code: "SIF 1420", items: "Poultry (Leg, Wing), Beef", certs: ["HACCP", "Halal", "ISO 22000"] },
+            { name: "Minerva Prime Export", country: "brazil", code: "SIF 0834", items: "Beef (Ribeye, Short Rib), Pork", certs: ["HACCP", "BRC", "ISO 9001"] },
+            { name: "Andes Pork Chile Ltda.", country: "chile", code: "SAG 13-04", items: "Pork (Belly, Collar, Picnic)", certs: ["HACCP", "ISO 22000", "GAP"] },
+            { name: "Patagonia Beef Chile", country: "chile", code: "SAG 10-22", items: "Beef (Grass-fed Ribeye)", certs: ["HACCP", "BRC", "Animal Welfare"] },
+            { name: "Pampa Gold Meats S.A.", country: "argentina", code: "SENASA 1958", items: "Beef (Grain-fed Cuts)", certs: ["HACCP", "Halal", "ISO 22000"] },
+            { name: "Rio de la Plata Packer", country: "argentina", code: "SENASA 2410", items: "Beef (Tenderloin, Brisket)", certs: ["HACCP", "BRC", "EU Approved"] }
+        ];
+
+        const countryLabelMap = {
+            brazil: { ko: "브라질", en: "Brazil", es: "Brasil", pt: "Brasil" },
+            chile: { ko: "칠레", en: "Chile", es: "Chile", pt: "Chile" },
+            argentina: { ko: "아르헨티나", en: "Argentina", es: "Argentina", pt: "Argentina" }
+        };
+
+        let currentLang = 'ko';
+        let currentPage = 'home';
+        let currentPartnerFilter = 'all';
+        let toastTimer = null;
+
+        // Switch between separate page views (NO scroll anchoring)
+        function switchPage(pageId) {
+            currentPage = pageId;
+
+            document.querySelectorAll('.page-view').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+
+            ['products', 'company', 'careers'].forEach(tab => {
+                const btn = document.getElementById('nav-desktop-' + tab);
+                if (!btn) return;
+                if (tab === pageId) {
+                    btn.classList.remove('text-apple-gray', 'border-transparent');
+                    btn.classList.add('text-black', 'border-black');
+                } else {
+                    btn.classList.remove('text-black', 'border-black');
+                    btn.classList.add('text-apple-gray', 'border-transparent');
+                }
+            });
+
+            ['home', 'products', 'company', 'careers'].forEach(tab => {
+                const btn = document.getElementById('nav-mobile-' + tab);
+                if (!btn) return;
+                if (tab === pageId) {
+                    btn.classList.add('bg-apple-bg', 'text-black', 'font-semibold');
+                    btn.classList.remove('text-apple-gray');
+                } else {
+                    btn.classList.remove('bg-apple-bg', 'text-black', 'font-semibold');
+                    btn.classList.add('text-apple-gray');
+                }
+            });
+
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // Apply language translations dynamically across the entire page
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (dict[key]) {
+                    el.placeholder = dict[key];
+                }
+            });
+
+            const upper = lang.toUpperCase();
+            document.getElementById('current-lang-label').textContent = upper;
+            document.getElementById('footer-lang-indicator').textContent = upper;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('.lang-option').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('font-semibold', 'bg-apple-bg');
+                } else {
+                    btn.classList.remove('font-semibold', 'bg-apple-bg');
+                }
+            });
+
+            // Re-render dynamic partner cards in selected language
+            renderPartners(currentPartnerFilter);
+
+            document.getElementById('lang-dropdown').classList.add('hidden');
+        }
+
+        function toggleLangDropdown() {
+            document.getElementById('lang-dropdown').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const container = document.getElementById('lang-menu-container');
+            if (container && !container.contains(event.target)) {
+                document.getElementById('lang-dropdown').classList.add('hidden');
+            }
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('mobile-menu-icon-open');
+            const closeIcon = document.getElementById('mobile-menu-icon-close');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                closeMobileMenu();
+            }
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('mobile-menu-icon-open').classList.remove('hidden');
+            document.getElementById('mobile-menu-icon-close').classList.add('hidden');
+        }
+
+        // 1.3 Spec Sheet Modal Controls
+        function openSpecModal(type) {
+            const data = specData[type];
+            if (!data) return;
+            document.getElementById('spec-badge').textContent = data.badge;
+            document.getElementById('spec-title').textContent = data.title[currentLang];
+            document.getElementById('spec-desc').textContent = data.desc[currentLang];
+            document.getElementById('spec-tbody').innerHTML = data.rows.map(r => `
+                <tr class="hover:bg-apple-bg/50">
+                    <td class="px-4 py-3 font-medium text-apple-dark whitespace-nowrap">${r[0]}</td>
+                    <td class="px-4 py-3 whitespace-nowrap">${r[1]}</td>
+                    <td class="px-4 py-3 whitespace-nowrap">${r[2]}</td>
+                    <td class="px-4 py-3 whitespace-nowrap">${r[3]}</td>
+                    <td class="px-4 py-3 font-semibold text-apple-dark whitespace-nowrap">${r[4]}</td>
+                </tr>
+            `).join('');
+            document.getElementById('spec-cta-btn').onclick = () => {
+                closeSpecModal();
+                const sel = document.getElementById('rfq-product');
+                if (sel) sel.value = type;
+                const rfqSection = document.getElementById('rfq-section');
+                if (rfqSection) rfqSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            document.getElementById('spec-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSpecModal() {
+            document.getElementById('spec-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // 1.4 Partners Filter & Render
+        function renderPartners(filter = 'all') {
+            currentPartnerFilter = filter;
+            const grid = document.getElementById('partners-grid');
+            if (!grid) return;
+            const label = translations[currentLang]["partners.items_label"];
+            const list = filter === 'all' ? partnersData : partnersData.filter(p => p.country === filter);
+            grid.innerHTML = list.map(p => `
+                <div class="bg-white rounded-2xl p-6 border border-apple-border/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-apple-dark text-white">${countryLabelMap[p.country][currentLang]}</span>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-apple-bg border border-apple-border text-apple-dark">${p.code}</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-apple-dark">${p.name}</h3>
+                        <p class="text-xs text-apple-gray mt-2"><strong class="font-medium text-apple-dark">${label}:</strong> ${p.items}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-apple-border/50 flex flex-wrap gap-1.5">
+                        ${p.certs.map(c => `<span class="text-[10px] font-medium px-2 py-0.5 rounded bg-apple-bg border border-apple-border/60 text-apple-gray">${c}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPartners(country) {
+            document.querySelectorAll('.partner-filter-btn').forEach(btn => {
+                const active = btn.getAttribute('data-country') === country;
+                btn.classList.toggle('bg-apple-dark', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('border-apple-dark', active);
+                btn.classList.toggle('bg-white', !active);
+                btn.classList.toggle('text-apple-gray', !active);
+                btn.classList.toggle('border-apple-border', !active);
+            });
+            renderPartners(country);
+        }
+
+        // Toast notification helper
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        // Careers expandable details & modal
+        function toggleJobDetail(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function openApplyModal(jobTitle) {
+            document.getElementById('modal-job-title').textContent = jobTitle;
+            document.getElementById('apply-modal').classList.remove('hidden');
+        }
+
+        function closeApplyModal() {
+            document.getElementById('apply-modal').classList.add('hidden');
+        }
+
+        // Initialize default state
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('ko');
+            switchPage('home');
+
+            document.getElementById('spec-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'spec-modal') closeSpecModal();
+            });
+
+            // 1.5 RFQ Form validation & submission
+            document.getElementById('rfq-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const company = document.getElementById('rfq-company').value.trim();
+                const manager = document.getElementById('rfq-manager').value.trim();
+                const contact = document.getElementById('rfq-contact').value.trim();
+                const product = document.getElementById('rfq-product').value;
+                const message = document.getElementById('rfq-message').value.trim();
+                const errBox = document.getElementById('rfq-error');
+
+                if (!company || !manager || !contact || !product || !message) {
+                    errBox.textContent = translations[currentLang]["rfq.error"];
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                errBox.classList.add('hidden');
+                showToast(translations[currentLang]["rfq.toast"]);
+                e.target.reset();
+            });
+        });
+    </script>
+</body>
+</html>
